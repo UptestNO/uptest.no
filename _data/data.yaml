@@ -328,7 +328,7 @@ jobs:
       TEMPORARY: "Temporary"
       INTERN: "Internship"
   lt:
-    hiring_badge: "Ieškome darbuotojų"
+    hiring_badge: "Ieškome specialistų"
     section_title: "Šiuo metu ieškome"
     view_position: "Peržiūrėti poziciją"
     location: "Vieta"
