@@ -308,6 +308,7 @@ slides:
 
 jobs:
   en:
+    hiring_badge: "We're hiring"
     section_title: "Open Positions"
     view_position: "View position"
     location: "Location"
@@ -327,6 +328,7 @@ jobs:
       TEMPORARY: "Temporary"
       INTERN: "Internship"
   lt:
+    hiring_badge: "Ieškome darbuotojų"
     section_title: "Šiuo metu ieškome"
     view_position: "Peržiūrėti poziciją"
     location: "Vieta"
@@ -346,6 +348,7 @@ jobs:
       TEMPORARY: "Laikinas darbas"
       INTERN: "Praktika"
   "no":
+    hiring_badge: "Vi ansetter"
     section_title: "Ledige stillinger"
     view_position: "Se stilling"
     location: "Arbeidssted"

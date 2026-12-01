@@ -7,6 +7,14 @@
     {% endif %}
 {% endfor %}
 
+{% assign header_lang_jobs = site.jobs | where: "lang", page.lang %}
+{% assign header_active_jobs = "" | split: "" %}
+{% for job in header_lang_jobs %}
+    {% if job.active != false %}
+        {% assign header_active_jobs = header_active_jobs | push: job %}
+    {% endif %}
+{% endfor %}
+
 {% assign contacts_item = data.nav.contacts %}
 {% assign contacts_active = false %}
 {% if page.current_page == 'contacts' or page.url == contacts_item.link[page.lang] %}
@@ -45,31 +53,51 @@
                 {% endfor %}
             </nav>
 
-            <!-- Sertifikatai ir galerija su ikonomis (tablet / desktop) -->
-            <div class="hidden sm:flex items-center gap-1.5 text-xs">
-                {% for nav_item in data.nav %}
-                    {% assign key = nav_item[0] %}
-                    {% assign item = nav_item[1] %}
-                    {% if item.secondary %}
-                        {% assign is_active = false %}
-                        {% if page.current_page == key or page.url == item.link[page.lang] %}
-                            {% assign is_active = true %}
-                        {% endif %}
-                        <a href="{{ site.baseurl }}/{{ item.link[page.lang] }}"
-                           class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full transition-colors {% if is_active %}bg-white text-brand-700 font-semibold{% else %}font-medium text-slate-600 hover:text-slate-900 hover:bg-white/60{% endif %}"{% if is_active %} aria-current="page"{% endif %}>
-                            {% if key == 'certificates' %}
-                            <svg class="w-3.5 h-3.5 flex-shrink-0 {% if is_active %}text-brand-600{% else %}text-slate-400{% endif %}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/>
-                            </svg>
-                            {% else %}
-                            <svg class="w-3.5 h-3.5 flex-shrink-0 {% if is_active %}text-brand-600{% else %}text-slate-400{% endif %}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
-                            </svg>
+            <!-- Dešinė pusė: Sertifikatai ir galerija (sm+) + greiti skambučio ir el. pašto mygtukai -->
+            <div class="flex items-center gap-1.5 text-xs">
+                <div class="hidden sm:flex items-center gap-1.5">
+                    {% for nav_item in data.nav %}
+                        {% assign key = nav_item[0] %}
+                        {% assign item = nav_item[1] %}
+                        {% if item.secondary %}
+                            {% assign is_active = false %}
+                            {% if page.current_page == key or page.url == item.link[page.lang] %}
+                                {% assign is_active = true %}
                             {% endif %}
-                            <span>{{ item.title[page.lang] }}</span>
-                        </a>
-                    {% endif %}
-                {% endfor %}
+                            <a href="{{ site.baseurl }}/{{ item.link[page.lang] }}"
+                               class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full transition-colors {% if is_active %}bg-white text-brand-700 font-semibold{% else %}font-medium text-slate-600 hover:text-slate-900 hover:bg-white/60{% endif %}"{% if is_active %} aria-current="page"{% endif %}>
+                                {% if key == 'certificates' %}
+                                <svg class="w-3.5 h-3.5 flex-shrink-0 {% if is_active %}text-brand-600{% else %}text-slate-400{% endif %}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/>
+                                </svg>
+                                {% else %}
+                                <svg class="w-3.5 h-3.5 flex-shrink-0 {% if is_active %}text-brand-600{% else %}text-slate-400{% endif %}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+                                </svg>
+                                {% endif %}
+                                <span>{{ item.title[page.lang] }}</span>
+                            </a>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+
+                {% if header_active_jobs.size > 0 %}
+                <span class="hidden sm:inline-block h-3.5 w-px bg-slate-300/80 mx-0.5" aria-hidden="true"></span>
+
+                <!-- Dinaminė „Ieškome darbuotojų“ žyma (rodoma tik kai yra aktyvių pozicijų) -->
+                {% assign hiring_active = false %}
+                {% if page.current_page == 'career' or page.layout == 'job' %}
+                    {% assign hiring_active = true %}
+                {% endif %}
+                <a href="{{ site.baseurl }}/{{ data.nav.career.link[page.lang] }}"
+                   class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-colors {% if hiring_active %}bg-white text-brand-700{% else %}bg-brand-50/90 text-brand-800 hover:bg-white hover:text-brand-700{% endif %}"{% if hiring_active %} aria-current="page"{% endif %}>
+                    <span class="relative flex h-2 w-2 flex-shrink-0" aria-hidden="true">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    <span>{{ data.jobs[page.lang].hiring_badge }} <span class="tabular-nums opacity-75">({{ header_active_jobs.size }})</span></span>
+                </a>
+                {% endif %}
             </div>
 
         </div>
