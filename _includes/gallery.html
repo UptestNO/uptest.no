@@ -22,7 +22,7 @@
                     {% endif %}
                     {% capture item_json %}{"src":{{ img_src | jsonify }},"alt":{{ img_alt | jsonify }}}{% endcapture %}
                     {% assign img_items = img_items | push: item_json %}
-                    <figure class="m-0 bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-md hover:border-brand-500/60 transition-all duration-300 group">
+                    <figure class="m-0 bg-white rounded-xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-md hover:border-brand-500/60 transition-all duration-200 group">
                         <button type="button"
                                 onclick="openLightbox({{ idx }})"
                                 aria-label="{{ gui.open_prefix }} {{ img_alt | escape }}"
@@ -41,7 +41,7 @@
     </div>
 
     {% if idx == 0 %}
-    <div class="text-center py-8 text-slate-500 bg-slate-50 rounded-2xl border border-slate-200/80">
+    <div class="text-center py-8 text-slate-500 bg-slate-50 rounded-xl border border-slate-200/90">
         <p class="text-sm">{{ gui.empty }} <strong>{{ page.gallery_folder }}</strong></p>
     </div>
     {% endif %}

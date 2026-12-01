@@ -44,35 +44,37 @@
     @apply text-xl font-normal text-slate-800 leading-relaxed;
   }
   .brand-highlight {
-    @apply font-semibold bg-brand-50 px-1.5 py-0.5 rounded text-brand-800;
+    @apply font-bold text-slate-900;
   }
   .page-divider {
-    @apply border-slate-100 my-8;
+    @apply border-slate-200/70 my-8;
   }
   .section-heading {
     @apply text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight;
   }
   .info-panel {
-    @apply bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm;
+    @apply bg-white rounded-xl p-6 sm:p-8 border border-slate-200/90 shadow-sm;
+  }
+  .info-card {
+    @apply bg-white rounded-xl p-6 border border-slate-200/90 shadow-sm;
+  }
+  .info-card-title {
+    @apply text-base sm:text-lg font-bold text-slate-900 tracking-tight;
+  }
+  .ndt-badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 border border-brand-200/80 font-mono text-xs font-bold tracking-wider;
   }
   .feature-card {
-    @apply bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-brand-500 hover:shadow-lg transition-all duration-300;
-  }
-  .feature-card-lg {
-    @apply bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 hover:border-brand-500 hover:shadow-lg transition-all duration-300;
+    @apply bg-white rounded-xl p-6 border border-slate-200/90 hover:border-brand-500 hover:shadow-md transition-all duration-200;
   }
   .feature-card-title {
     @apply text-lg font-bold text-slate-900 transition-colors;
   }
-  .feature-card-lg .feature-card-title {
-    @apply text-xl;
-  }
-  .feature-card:hover .feature-card-title,
-  .feature-card-lg:hover .feature-card-title {
-    @apply text-brand-600;
+  .feature-card:hover .feature-card-title {
+    @apply text-brand-700;
   }
   .feature-card-link {
-    @apply inline-flex items-center text-sm font-semibold text-brand-600 hover:text-brand-800 transition-colors;
+    @apply inline-flex items-center text-sm font-semibold text-brand-700 hover:text-brand-900 transition-colors;
   }
   .feature-card-arrow {
     @apply ml-1 transition-transform;
@@ -106,6 +108,6 @@
     @apply text-brand-600 font-semibold hover:text-brand-800 underline;
   }
   .job-content hr {
-    @apply border-slate-100 my-8;
+    @apply border-slate-200/70 my-8;
   }
 }

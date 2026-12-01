@@ -9,8 +9,7 @@
 
 {% if active_jobs.size > 0 %}
 <div class="space-y-6">
-    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
-        <span class="w-2.5 h-8 bg-brand-500 rounded-full"></span>
+    <h2 class="section-heading">
         {{ j.section_title }}
     </h2>
 
@@ -18,7 +17,7 @@
         {% for job in active_jobs %}
         {% assign emp_type_label = job.employment_type_display | default: j.types[job.employment_type] | default: job.employment_type %}
         {% assign location_text = job.location_display | default: job.location_city | default: job.location_country %}
-        <a href="{{ job.url | relative_url }}" class="block bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-brand-500 hover:shadow-lg transition-all duration-300 group shadow-sm">
+        <a href="{{ job.url | relative_url }}" class="block bg-white rounded-xl p-6 border border-slate-200/90 hover:border-brand-500 hover:shadow-md transition-all duration-200 group shadow-sm">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="space-y-2">
                     <h3 class="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-brand-600 transition-colors">
@@ -55,5 +54,5 @@
     </div>
 </div>
 
-<hr class="border-slate-100 my-8">
+<hr class="page-divider">
 {% endif %}
