@@ -1,40 +1,11 @@
 {% assign data = site.data.data %}
 
 {% assign home_link = "" %}
-{% assign current_lang_label = page.lang | upcase %}
 {% for lang in data.languages %}
     {% if lang.code == page.lang %}
         {% assign home_link = lang.link %}
-        {% assign current_lang_label = lang.label %}
     {% endif %}
 {% endfor %}
-
-{% capture lang_menu_items %}
-{% for lang in data.languages %}
-    {% assign target_link = lang.link %}
-    {% if page.layout == 'job' and page.job_id %}
-        {% assign job_match = site.jobs | where: "job_id", page.job_id | where: "lang", lang.code | first %}
-        {% if job_match and job_match.active != false %}
-            {% assign target_link = job_match.url | remove_first: '/' %}
-        {% else %}
-            {% assign target_link = data.nav.career.link[lang.code] %}
-        {% endif %}
-    {% elsif page.current_page %}
-        {% assign nav_match = data.nav[page.current_page] %}
-        {% if nav_match and nav_match.link[lang.code] %}
-            {% assign target_link = nav_match.link[lang.code] %}
-        {% endif %}
-    {% endif %}
-    <a href="{{ site.baseurl }}/{{ target_link }}" role="menuitem" class="flex items-center justify-between px-3 py-1.5 text-xs tracking-wide transition-colors {% if page.lang == lang.code %}font-bold text-brand-700 bg-brand-50{% else %}font-medium text-slate-700 hover:text-brand-700 hover:bg-slate-50{% endif %}"{% if page.lang == lang.code %} aria-current="true"{% endif %}>
-        <span>{{ lang.label }}</span>
-        {% if page.lang == lang.code %}
-        <svg class="w-3.5 h-3.5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-        </svg>
-        {% endif %}
-    </a>
-{% endfor %}
-{% endcapture %}
 
 {% assign contacts_item = data.nav.contacts %}
 {% assign contacts_active = false %}
@@ -42,20 +13,82 @@
     {% assign contacts_active = true %}
 {% endif %}
 
-<header class="w-full relative z-30 flex-shrink-0 bg-white border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center py-3.5 sm:py-4 gap-4">
+<header class="w-full relative z-30 flex-shrink-0">
 
-            <!-- Logotipas -->
-            <div class="flex-shrink-0 flex items-center">
-                <a href="{{ site.baseurl }}/{{ home_link }}" class="group inline-flex items-center transition-transform duration-200 hover:scale-[1.01]">
-                    <img class="h-[60px] sm:h-[68px] lg:h-[62px] xl:h-[72px] w-auto object-contain translate-y-[2px]" src="{{ site.baseurl }}/images/uptest-logo.png" alt="Uptest Logo" width="500" height="192" decoding="async">
-                </a>
+    <!-- Viršutinė pagalbinė juosta: kalbos pasirinkimas + sertifikatai ir galerija su ikonomis -->
+    <div class="bg-slate-100 text-slate-600 text-xs py-1.5 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex justify-between items-center gap-4">
+
+            <!-- Kalbų perjungimas (lengvas pill efektas) -->
+            <nav aria-label="{{ data.common[page.lang].language }}" class="flex items-center gap-1 text-[11px] sm:text-xs">
+                {% for lang in data.languages %}
+                    {% assign target_link = lang.link %}
+                    {% if page.layout == 'job' and page.job_id %}
+                        {% assign job_match = site.jobs | where: "job_id", page.job_id | where: "lang", lang.code | first %}
+                        {% if job_match and job_match.active != false %}
+                            {% assign target_link = job_match.url | remove_first: '/' %}
+                        {% else %}
+                            {% assign target_link = data.nav.career.link[lang.code] %}
+                        {% endif %}
+                    {% elsif page.current_page %}
+                        {% assign nav_match = data.nav[page.current_page] %}
+                        {% if nav_match and nav_match.link[lang.code] %}
+                            {% assign target_link = nav_match.link[lang.code] %}
+                        {% endif %}
+                    {% endif %}
+
+                    <a href="{{ site.baseurl }}/{{ target_link }}"
+                       class="px-2.5 py-0.5 rounded-full transition-colors {% if page.lang == lang.code %}bg-white text-brand-700 font-semibold border border-slate-200/90 shadow-sm{% else %}font-medium text-slate-600 hover:text-brand-700 hover:bg-white/70 border border-transparent{% endif %}"{% if page.lang == lang.code %} aria-current="true"{% endif %}>
+                        <span class="sm:hidden">{{ lang.label }}</span>
+                        <span class="hidden sm:inline">{{ lang.name }}</span>
+                    </a>
+                {% endfor %}
+            </nav>
+
+            <!-- Sertifikatai ir galerija su ikonomis (tablet / desktop) -->
+            <div class="hidden sm:flex items-center gap-1.5 text-xs">
+                {% for nav_item in data.nav %}
+                    {% assign key = nav_item[0] %}
+                    {% assign item = nav_item[1] %}
+                    {% if item.secondary %}
+                        {% assign is_active = false %}
+                        {% if page.current_page == key or page.url == item.link[page.lang] %}
+                            {% assign is_active = true %}
+                        {% endif %}
+                        <a href="{{ site.baseurl }}/{{ item.link[page.lang] }}"
+                           class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full transition-colors {% if is_active %}bg-white text-brand-700 font-semibold border border-slate-200/90 shadow-sm{% else %}font-medium text-slate-600 hover:text-brand-700 hover:bg-white/70 border border-transparent{% endif %}"{% if is_active %} aria-current="page"{% endif %}>
+                            {% if key == 'certificates' %}
+                            <svg class="w-3.5 h-3.5 flex-shrink-0 {% if is_active %}text-brand-600{% else %}text-slate-500{% endif %}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/>
+                            </svg>
+                            {% else %}
+                            <svg class="w-3.5 h-3.5 flex-shrink-0 {% if is_active %}text-brand-600{% else %}text-slate-500{% endif %}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+                            </svg>
+                            {% endif %}
+                            <span>{{ item.title[page.lang] }}</span>
+                        </a>
+                    {% endif %}
+                {% endfor %}
             </div>
 
-            <!-- Desktop navigacija -->
-            <div class="hidden lg:flex items-center gap-3.5 xl:gap-5">
-                <nav aria-label="{{ data.common[page.lang].menu }}" class="flex items-center gap-4 xl:gap-6">
+        </div>
+    </div>
+
+    <!-- Pagrindinė meniu juosta -->
+    <div class="bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-3 sm:py-3.5 gap-4">
+
+                <!-- Logotipas -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="{{ site.baseurl }}/{{ home_link }}" class="group inline-flex items-center transition-transform duration-200 hover:scale-[1.01]">
+                        <img class="h-[58px] sm:h-[66px] lg:h-[66px] xl:h-[74px] w-auto object-contain translate-y-[2px]" src="{{ site.baseurl }}/images/uptest-logo.png" alt="Uptest Logo" width="500" height="192" decoding="async">
+                    </a>
+                </div>
+
+                <!-- Desktop navigacija -->
+                <nav aria-label="{{ data.common[page.lang].menu }}" class="hidden lg:flex items-center gap-6 xl:gap-8">
                     {% for nav_item in data.nav %}
                         {% assign item = nav_item[1] %}
                         {% unless item.secondary or item.highlight %}
@@ -65,97 +98,28 @@
                             {% elsif page.layout == 'job' and nav_item[0] == 'career' %}
                                 {% assign is_active = true %}
                             {% endif %}
-                            <a href="{{ site.baseurl }}/{{ item.link[page.lang] }}" class="whitespace-nowrap font-semibold text-[13px] xl:text-[15px] transition-colors py-2 {% if is_active %}text-brand-700 font-bold{% else %}text-slate-700 hover:text-brand-700{% endif %}"{% if is_active %} aria-current="page"{% endif %}>
+                            <a href="{{ site.baseurl }}/{{ item.link[page.lang] }}" class="whitespace-nowrap font-semibold text-sm xl:text-[15px] transition-colors py-2 {% if is_active %}text-brand-700 font-bold{% else %}text-slate-700 hover:text-brand-700{% endif %}"{% if is_active %} aria-current="page"{% endif %}>
                                 {{ item.title[page.lang] }}
                             </a>
                         {% endunless %}
                     {% endfor %}
+
+                    <a href="{{ site.baseurl }}/{{ contacts_item.link[page.lang] }}" class="inline-flex items-center justify-center px-4 py-2 rounded-lg font-semibold text-sm text-white whitespace-nowrap shadow-sm transition-colors {% if contacts_active %}bg-brand-700{% else %}bg-brand-600 hover:bg-brand-700{% endif %}"{% if contacts_active %} aria-current="page"{% endif %}>
+                        {{ contacts_item.title[page.lang] }}
+                    </a>
                 </nav>
 
-                <span class="h-5 w-px bg-slate-200 flex-shrink-0" aria-hidden="true"></span>
-
-                <!-- Ikoninės nuorodos (Sertifikatai, Galerija) + Kalba -->
-                <div class="flex items-center gap-1.5">
-                    {% for nav_item in data.nav %}
-                        {% assign key = nav_item[0] %}
-                        {% assign item = nav_item[1] %}
-                        {% if item.secondary %}
-                            {% assign is_active = false %}
-                            {% if page.current_page == key or page.url == item.link[page.lang] %}
-                                {% assign is_active = true %}
-                            {% endif %}
-                            <a href="{{ site.baseurl }}/{{ item.link[page.lang] }}"
-                               aria-label="{{ item.title[page.lang] }}"
-                               {% if is_active %}aria-current="page"{% endif %}
-                               class="group relative w-9 h-9 inline-flex items-center justify-center rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 {% if is_active %}text-brand-700 bg-brand-50 border border-brand-200/80{% else %}text-slate-600 hover:text-brand-700 hover:bg-slate-100{% endif %}">
-                                {% if key == 'certificates' %}
-                                <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/>
-                                </svg>
-                                {% else %}
-                                <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
-                                </svg>
-                                {% endif %}
-                                <span role="tooltip" class="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1 rounded-md bg-slate-800 text-white text-xs font-medium whitespace-nowrap opacity-0 translate-y-0.5 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-150 shadow-md z-50">
-                                    {{ item.title[page.lang] }}
-                                </span>
-                            </a>
-                        {% endif %}
-                    {% endfor %}
-
-                    <!-- Kalbos pasirinkimo dropdown (Desktop) -->
-                    <div class="relative" data-lang-dropdown>
-                        <button type="button"
-                                data-lang-trigger
-                                aria-haspopup="menu"
-                                aria-expanded="false"
-                                aria-label="{{ data.common[page.lang].language }}"
-                                class="group inline-flex items-center gap-1 h-9 px-2 rounded-lg text-slate-600 hover:text-brand-700 hover:bg-slate-100 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
-                            <span class="text-[15px] leading-none font-semibold tracking-wide">{{ current_lang_label }}</span>
-                            <svg data-lang-chevron class="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-700 transition-transform duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                            </svg>
-                        </button>
-                        <div data-lang-menu role="menu" class="hidden absolute right-0 top-full mt-1.5 w-24 rounded-lg bg-white border border-slate-200 shadow-lg py-1 z-50">
-                            {{ lang_menu_items }}
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Pagrindinis CTA mygtukas dešinėje -->
-                <a href="{{ site.baseurl }}/{{ contacts_item.link[page.lang] }}" class="inline-flex items-center justify-center px-3.5 xl:px-4 py-2 rounded-lg font-semibold text-sm text-white whitespace-nowrap shadow-sm transition-colors {% if contacts_active %}bg-brand-700{% else %}bg-brand-600 hover:bg-brand-700{% endif %}"{% if contacts_active %} aria-current="page"{% endif %}>
-                    {{ contacts_item.title[page.lang] }}
-                </a>
-            </div>
-
-            <!-- Mobilūs valdikliai: Kalba + Hamburgeris -->
-            <div class="lg:hidden flex items-center gap-1.5">
-                <div class="relative" data-lang-dropdown>
-                    <button type="button"
-                            data-lang-trigger
-                            aria-haspopup="menu"
-                            aria-expanded="false"
-                            aria-label="{{ data.common[page.lang].language }}"
-                            class="group inline-flex items-center gap-1 h-10 px-2 rounded-lg text-slate-700 hover:text-brand-700 hover:bg-slate-100 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
-                        <span class="text-[15px] leading-none font-semibold tracking-wide">{{ current_lang_label }}</span>
-                        <svg data-lang-chevron class="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-700 transition-transform duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                        </svg>
+                <!-- Mobilus hamburgeris -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-button" type="button" aria-label="{{ data.common[page.lang].menu }}" aria-expanded="false" aria-controls="mobile-menu-panel" class="group w-10 h-10 flex items-center justify-center rounded-lg text-slate-800 hover:text-brand-700 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 transition-colors">
+                        <span class="relative w-6 h-4 block" aria-hidden="true">
+                            <span class="absolute left-0 top-[3px] block w-6 h-[2px] rounded-full bg-current transition-transform duration-200 ease-out origin-center group-aria-expanded:translate-y-[4px] group-aria-expanded:rotate-45"></span>
+                            <span class="absolute left-0 top-[11px] block w-6 h-[2px] rounded-full bg-current transition-transform duration-200 ease-out origin-center group-aria-expanded:-translate-y-[4px] group-aria-expanded:-rotate-45"></span>
+                        </span>
                     </button>
-                    <div data-lang-menu role="menu" class="hidden absolute right-0 top-full mt-1.5 w-24 rounded-lg bg-white border border-slate-200 shadow-lg py-1 z-50">
-                        {{ lang_menu_items }}
-                    </div>
                 </div>
 
-                <button id="mobile-menu-button" type="button" aria-label="{{ data.common[page.lang].menu }}" aria-expanded="false" aria-controls="mobile-menu-panel" class="group w-10 h-10 flex items-center justify-center rounded-lg text-slate-800 hover:text-brand-700 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 transition-colors">
-                    <span class="relative w-6 h-4 block" aria-hidden="true">
-                        <span class="absolute left-0 top-[3px] block w-6 h-[2px] rounded-full bg-current transition-transform duration-200 ease-out origin-center group-aria-expanded:translate-y-[4px] group-aria-expanded:rotate-45"></span>
-                        <span class="absolute left-0 top-[11px] block w-6 h-[2px] rounded-full bg-current transition-transform duration-200 ease-out origin-center group-aria-expanded:-translate-y-[4px] group-aria-expanded:-rotate-45"></span>
-                    </span>
-                </button>
             </div>
-
         </div>
     </div>
 
@@ -177,7 +141,7 @@
                 {% endunless %}
             {% endfor %}
 
-            <div class="border-t border-slate-200 my-2 pt-2 space-y-1">
+            <div class="border-t border-slate-200 my-2 pt-2 space-y-1 sm:hidden">
                 {% for nav_item in data.nav %}
                     {% assign key = nav_item[0] %}
                     {% assign item = nav_item[1] %}
@@ -209,52 +173,5 @@
             </div>
         </div>
     </div>
+
 </header>
-
-<script>
-    (function () {
-        const dropdowns = document.querySelectorAll('[data-lang-dropdown]');
-        if (!dropdowns.length) return;
-
-        function closeAll(except) {
-            dropdowns.forEach((dd) => {
-                if (dd === except) return;
-                const trigger = dd.querySelector('[data-lang-trigger]');
-                const menu = dd.querySelector('[data-lang-menu]');
-                const chevron = dd.querySelector('[data-lang-chevron]');
-                if (menu) menu.classList.add('hidden');
-                if (trigger) trigger.setAttribute('aria-expanded', 'false');
-                if (chevron) chevron.classList.remove('rotate-180');
-            });
-        }
-
-        dropdowns.forEach((dd) => {
-            const trigger = dd.querySelector('[data-lang-trigger]');
-            const menu = dd.querySelector('[data-lang-menu]');
-            const chevron = dd.querySelector('[data-lang-chevron]');
-            if (!trigger || !menu) return;
-
-            trigger.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const isOpen = !menu.classList.contains('hidden');
-                closeAll();
-                if (!isOpen) {
-                    const mobilePanel = document.getElementById('mobile-menu-panel');
-                    const mobileBtn = document.getElementById('mobile-menu-button');
-                    if (mobilePanel && !mobilePanel.classList.contains('hidden')) {
-                        mobilePanel.classList.add('hidden');
-                        if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
-                    }
-                    menu.classList.remove('hidden');
-                    trigger.setAttribute('aria-expanded', 'true');
-                    if (chevron) chevron.classList.add('rotate-180');
-                }
-            });
-        });
-
-        document.addEventListener('click', () => closeAll());
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeAll();
-        });
-    })();
-</script>
