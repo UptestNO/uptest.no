@@ -1,7 +1,6 @@
 {% assign data = site.data.data %}
 {% assign c = data.common[page.lang] %}
 {% assign j = data.jobs[page.lang] %}
-{% assign career_link = data.nav.career.link[page.lang] %}
 {% assign emp_type_label = page.employment_type_display | default: j.types[page.employment_type] | default: page.employment_type %}
 {% assign location_text = page.location_display | default: page.location_city | default: page.location_country %}
 {% assign apply_email = c.career_email | default: c.email %}
@@ -79,16 +78,8 @@
     {% include page-hero.html %}
 
     <!-- Pagrindinio teksto sekcija -->
-    <main class="flex-grow bg-white py-12 lg:py-16">
+    <main class="flex-grow bg-white pt-8 pb-12 sm:pt-10 lg:pt-12 lg:pb-16">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-slate-700 leading-relaxed font-normal">
-
-            <!-- Grįžimo nuoroda -->
-            <div>
-                <a href="{{ site.baseurl }}/{{ career_link }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-800 transition-colors">
-                    <span aria-hidden="true">&larr;</span>
-                    {{ data.nav.career.title[page.lang] }}
-                </a>
-            </div>
 
             {% if page.active == false %}
             <div class="p-4 sm:p-5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-medium">
@@ -166,7 +157,7 @@
                 {% endif %}
             </div>
 
-            <hr class="border-slate-100">
+            <hr class="border-slate-200/70">
 
             <!-- Pozicijos aprašymas -->
             <article class="job-content">

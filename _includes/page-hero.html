@@ -1,11 +1,30 @@
-<!-- Subpage Hero / Šviesus, griežtesnis architektūrinis plieno-petrolio fonas -->
-<section id="page-hero" class="bg-gradient-to-r from-brand-100/75 via-slate-100 to-slate-100/90 py-7 sm:py-9 lg:py-10 border-b border-slate-300/75">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-left sm:text-center">
-        <h1 class="text-2xl sm:text-4xl lg:text-[2.5rem] font-extrabold tracking-tight leading-tight text-brand-800">
+{% assign hero_data = site.data.data %}
+{% assign hero_home_link = "" %}
+{% for lang in hero_data.languages %}
+    {% if lang.code == page.lang %}
+        {% assign hero_home_link = lang.link %}
+    {% endif %}
+{% endfor %}
+
+<!-- Subpage Hero / Vidutiniškai tamsus petrolio-plieno gradientas baltam H1 (kairinė editorial ašis su breadcrumb) -->
+<section id="page-hero" class="bg-gradient-to-r from-brand-600 via-brand-700 to-slate-700 py-7 sm:py-9 lg:py-10 text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-brand-100/80 mb-2.5">
+            <a href="{{ site.baseurl }}/{{ hero_home_link }}" class="hover:text-white transition-colors">Uptest</a>
+            <span class="text-white/40" aria-hidden="true">/</span>
+            {% if page.layout == 'job' %}
+            <a href="{{ site.baseurl }}/{{ hero_data.nav.career.link[page.lang] }}" class="hover:text-white transition-colors">
+                {{ hero_data.nav.career.title[page.lang] }}
+            </a>
+            <span class="text-white/40" aria-hidden="true">/</span>
+            {% endif %}
+        </nav>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight leading-tight text-white">
             {{ page.title }}
         </h1>
         {% if page.subtitle %}
-        <p class="mt-2 sm:mt-2.5 text-sm sm:text-lg text-slate-600 font-normal max-w-2xl sm:mx-auto">
+        <p class="mt-2.5 text-base sm:text-lg text-brand-50/90 font-normal max-w-2xl">
             {{ page.subtitle }}
         </p>
         {% endif %}

@@ -2,13 +2,10 @@
 {% assign comp = site.data.data.company %}
 {% assign cp = site.data.data.contacts_page[page.lang] %}
 
-<!-- Įvadas / Pagrindinis kvietimas -->
-<div class="text-center max-w-2xl mx-auto space-y-3">
-    <h2 class="section-heading">{{ cp.intro_title }}</h2>
-    <p class="text-base text-slate-600 leading-relaxed">
-        {{ cp.intro_desc }}
-    </p>
-</div>
+<!-- Įvadas -->
+<p class="page-lead">
+    {{ cp.intro_desc }}
+</p>
 
 <!-- Greiti kontaktiniai kortelių blokai -->
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
