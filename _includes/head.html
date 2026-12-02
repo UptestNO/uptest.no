@@ -102,4 +102,8 @@
     <meta name="apple-mobile-web-app-title" content="Uptest" />
     <link rel="manifest" href="/images/favicon/site.webmanifest?v=20260801" />
 
+    <link rel="preload" href="{{ '/fonts/plus-jakarta-sans-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    {% if page.lang == 'lt' %}
+    <link rel="preload" href="{{ '/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    {% endif %}
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">

@@ -111,7 +111,10 @@
                 <!-- Logotipas -->
                 <div class="flex-shrink-0 flex items-center">
                     <a href="{{ site.baseurl }}/{{ home_link }}" class="group inline-flex items-center transition-transform duration-200 hover:scale-[1.01]">
-                        <img class="h-[58px] sm:h-[66px] lg:h-[66px] xl:h-[74px] w-auto object-contain translate-y-[2px]" src="{{ site.baseurl }}/images/uptest-logo.png" alt="Uptest Logo" width="500" height="192" decoding="async">
+                        <picture>
+                            <source srcset="{{ site.baseurl }}/images/uptest-logo.webp" type="image/webp">
+                            <img class="h-[58px] sm:h-[66px] lg:h-[66px] xl:h-[74px] w-auto object-contain translate-y-[2px]" src="{{ site.baseurl }}/images/uptest-logo.png" alt="Uptest Logo" width="500" height="192" decoding="async">
+                        </picture>
                     </a>
                 </div>
 
