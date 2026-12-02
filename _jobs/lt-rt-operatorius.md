@@ -6,7 +6,8 @@ permalink: /lt/karjera/rt-radiografines-kontroles-operatorius/
 active: true
 
 title: "RT (Radiography Testing) operatorius"
-meta_title: "RT (radiografinės kontrolės) operatorius – Norvegija | Uptest karjera"
+meta_title: "RT radiografinės kontrolės operatorius – Norvegija | Uptest"
+og_title: "RT (radiografinės kontrolės) operatorius – Norvegija"
 summary: "Ieškome patyrusio radiografinės kontrolės (RT Level 2) specialisto darbui pramoniniuose ir Oil & Gas Offshore objektuose Norvegijoje (Bergen, Stavanger)."
 
 date_posted: "2026-11-25"

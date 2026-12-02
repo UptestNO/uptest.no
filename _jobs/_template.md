@@ -12,7 +12,8 @@ permalink: /career/ndt-inspector/     # Use /career/..., /lt/karjera/..., /no/ka
 active: true                          # Set to false when filled (hides from list, sitemap & Google Jobs)
 
 title: "NDT Inspector / Rope Access Technician"
-meta_title: "NDT Inspector / Rope Access Technician | Uptest Careers"
+meta_title: "NDT Inspector / Rope Access – Norway | Uptest"
+og_title: "NDT Inspector / Rope Access Technician – Norway"
 summary: "Join our offshore and industrial inspection team performing certified NDT and rope access work in Norway and Europe."
 
 date_posted: "2026-11-25"             # Required by Google Jobs (YYYY-MM-DD)

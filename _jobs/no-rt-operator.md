@@ -6,7 +6,8 @@ permalink: /no/karriere/rt-radiografi-operator/
 active: true
 
 title: "RT-operatør (Radiografisk testing)"
-meta_title: "RT-operatør (Radiografisk testing) – Offshore Norge | Uptest Karriere"
+meta_title: "RT-operatør (Radiografisk testing) – Norge | Uptest"
+og_title: "RT-operatør (Radiografisk testing) – Offshore Norge"
 summary: "Vi søker en erfaren operatør innen radiografisk testing (RT Level 2) til industri- og Oil & Gas offshoreanlegg i Norge (Bergen, Stavanger)."
 
 date_posted: "2026-11-25"
