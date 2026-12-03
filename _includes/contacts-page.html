@@ -7,59 +7,76 @@
     {{ cp.intro_desc }}
 </p>
 
-<!-- Greiti kontaktiniai kortelių blokai -->
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-    <!-- Tel -->
-    <a href="tel:{{ c.phone }}" class="feature-card group flex items-start gap-4 shadow-sm">
-        <div class="w-12 h-12 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center group-hover:bg-brand-600 group-hover:text-white transition-all flex-shrink-0">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-            </svg>
-        </div>
-        <div class="space-y-1 min-w-0 flex-1">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-brand-700">{{ c.phone_label }}</h2>
-            <p class="text-base font-bold text-slate-900 tracking-tight truncate">{{ c.phone_formatted }}</p>
-            <span class="text-xs font-semibold text-brand-600 group-hover:underline inline-flex items-center gap-1 pt-1">{{ c.phone_action | default: cp.phone_action }} <span class="group-hover:translate-x-1 transition-transform" aria-hidden="true">&rarr;</span></span>
-        </div>
-    </a>
+<!-- Pagrindiniai kontaktai: Paslaugos/Projektai (Vadovas) + Bendros užklausos / Karjera -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-    <!-- Email -->
-    <a href="mailto:{{ c.email }}" class="feature-card group flex items-start gap-4 shadow-sm">
-        <div class="w-12 h-12 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center group-hover:bg-brand-600 group-hover:text-white transition-all flex-shrink-0">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-            </svg>
+    <!-- Paslaugos ir projektai / Vadovo kortelė -->
+    <div class="info-card flex flex-col justify-between gap-4">
+        <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-lg bg-brand-50 text-brand-700 font-bold text-sm tracking-wide flex items-center justify-center flex-shrink-0 border border-brand-200/70" aria-hidden="true">
+                {{ comp.director_initials }}
+            </div>
+            <div class="min-w-0 space-y-0.5">
+                <p class="text-xs font-bold uppercase tracking-wider text-brand-700">{{ cp.services_contact_title }}</p>
+                <h2 class="text-lg font-bold text-slate-900 tracking-tight truncate">{{ comp.director }}</h2>
+                <p class="text-xs sm:text-[13px] text-slate-600">{{ cp.director_role }}</p>
+            </div>
         </div>
-        <div class="space-y-1 min-w-0 flex-1">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-brand-700">{{ c.email_label }}</h2>
-            <p class="text-base font-bold text-slate-900 tracking-tight truncate">{{ c.email }}</p>
-            <span class="text-xs font-semibold text-brand-600 group-hover:underline inline-flex items-center gap-1 pt-1">{{ c.email_action | default: cp.email_action }} <span class="group-hover:translate-x-1 transition-transform" aria-hidden="true">&rarr;</span></span>
-        </div>
-    </a>
 
-    <!-- Location / Map -->
-    <a href="{{ c.hq_link }}" target="_blank" rel="noopener noreferrer" class="feature-card group flex items-start gap-4 shadow-sm">
-        <div class="w-12 h-12 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center group-hover:bg-brand-600 group-hover:text-white transition-all flex-shrink-0">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-            </svg>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-3 border-t border-slate-100 text-[13px] sm:text-sm font-medium text-slate-700">
+            <a href="tel:{{ comp.director_phone }}" class="inline-flex items-center gap-1.5 hover:text-brand-700 transition-colors whitespace-nowrap">
+                <svg class="w-4 h-4 text-brand-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                </svg>
+                <span>{{ comp.director_phone_formatted }}</span>
+            </a>
+            <a href="mailto:{{ comp.director_email }}" class="inline-flex items-center gap-1.5 hover:text-brand-700 transition-colors whitespace-nowrap">
+                <svg class="w-4 h-4 text-brand-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                <span>{{ comp.director_email }}</span>
+            </a>
         </div>
-        <div class="space-y-1 min-w-0 flex-1">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-brand-700">{{ c.hq_label }}</h2>
-            <p class="text-base font-bold text-slate-900 tracking-tight truncate">{{ c.hq }}</p>
-            <span class="text-xs font-semibold text-brand-600 group-hover:underline inline-flex items-center gap-1 pt-1">{{ c.hq_action | default: cp.hq_action }} <span class="group-hover:translate-x-1 transition-transform" aria-hidden="true">&rarr;</span></span>
+    </div>
+
+    <!-- Bendros užklausos ir Karjera -->
+    <div class="info-card flex flex-col justify-between gap-4">
+        <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center flex-shrink-0 border border-brand-200/70" aria-hidden="true">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+            </div>
+            <div class="min-w-0 space-y-0.5">
+                <p class="text-xs font-bold uppercase tracking-wider text-brand-700">{{ c.email_label }}</p>
+                <h2 class="text-lg font-bold text-slate-900 tracking-tight truncate">
+                    <a href="mailto:{{ c.email }}" class="hover:text-brand-700 transition-colors">{{ c.email }}</a>
+                </h2>
+                <p class="text-xs sm:text-[13px] text-slate-600">{{ cp.email_subtitle }}</p>
+            </div>
         </div>
-    </a>
+
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 pt-3 border-t border-slate-100 text-[13px] sm:text-sm font-medium text-slate-700">
+            <span class="inline-flex items-center gap-1.5 text-slate-600">
+                <svg class="w-4 h-4 text-brand-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                <span>{{ cp.career_email_label }}</span>
+            </span>
+            <a href="mailto:{{ c.career_email }}" class="font-semibold text-slate-900 hover:text-brand-700 transition-colors whitespace-nowrap">
+                {{ c.career_email }}
+            </a>
+        </div>
+    </div>
 </div>
 
 <!-- Biurai ir Teisinė Informacija -->
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-4">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-2">
 
     <!-- Biurų adresai -->
     <div class="info-panel p-8 space-y-6">
         <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
-            <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
             </svg>
             {{ cp.offices_title }}
@@ -67,25 +84,28 @@
 
         <div class="space-y-6">
             {% for office in cp.offices %}
-            <div class="border-l-4 border-brand-500 pl-4 space-y-1">
+            <div class="border-l-4 border-brand-500 pl-4 space-y-1.5">
                 <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide">{{ office.name }}</h3>
                 <p class="text-slate-600 text-sm">{{ office.address }}</p>
+                {% if office.map_link %}
+                <a href="{{ office.map_link }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-700 hover:text-brand-900 hover:underline pt-1 transition-colors">
+                    <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <span>{{ c.hq_action | default: cp.hq_action }}<span class="sr-only"> – {{ office.name }}</span></span>
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+                {% endif %}
             </div>
             {% endfor %}
-        </div>
-
-        <div class="pt-4 border-t border-slate-100">
-            <div class="flex items-center gap-2 text-sm text-slate-700">
-                <span class="font-bold text-slate-900">{{ cp.director_label }}</span>
-                <span>{{ comp.director }}</span>
-            </div>
         </div>
     </div>
 
     <!-- Įmonės rekvizitai -->
     <div class="info-panel p-8 space-y-6">
         <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
-            <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
             </svg>
             {{ cp.details_title }}
@@ -95,15 +115,15 @@
             {% for row in cp.labels %}
             {% assign key = row[0] %}
             {% assign label = row[1] %}
-            <div class="flex justify-between py-2{% unless forloop.last %} border-b border-slate-100{% endunless %}">
-                <span class="font-medium text-slate-500">{{ label }}</span>
-                <span class="{% if key == 'legal_name' %}font-bold{% else %}font-semibold{% endif %} text-slate-900">{{ comp[key] }}</span>
+            <div class="flex justify-between gap-4 py-2{% unless forloop.last %} border-b border-slate-100{% endunless %}">
+                <span class="font-medium text-slate-600">{{ label }}</span>
+                <span class="{% if key == 'legal_name' %}font-bold{% else %}font-semibold{% endif %} text-slate-900 text-right">{{ comp[key] }}</span>
             </div>
             {% endfor %}
         </div>
 
         <div class="pt-2">
-            <p class="text-xs text-slate-500 italic">
+            <p class="text-xs text-slate-600 italic">
                 {{ cp.details_note }}
             </p>
         </div>
