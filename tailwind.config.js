@@ -4,6 +4,7 @@ module.exports = {
       "./_layouts/**/*.html",
       "./_includes/**/*.html",
       "./*.html",
+      "./home.js",
       "./!(node_modules|_site|vendor|.bundle|.jekyll-cache)/**/*.{html,md}"
     ],
     theme: {

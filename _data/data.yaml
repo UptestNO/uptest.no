@@ -31,6 +31,8 @@ common:
     hq_link: "https://maps.app.goo.gl/hGXkK35Qdv2JQvNU6"
     get_in_touch: "Get in Touch"
     standards: "Standards"
+    prev_slide: "Previous slide"
+    next_slide: "Next slide"
     
   lt:
     language: "Kalba"
@@ -48,6 +50,8 @@ common:
     hq_link: "https://maps.app.goo.gl/hGXkK35Qdv2JQvNU6"
     get_in_touch: "Susisiekite su mumis"
     standards: "Standartai"
+    prev_slide: "Ankstesnė skaidrė"
+    next_slide: "Kita skaidrė"
   
   "no":
     language: "Språk"
@@ -65,6 +69,8 @@ common:
     hq_link: "https://maps.app.goo.gl/hGXkK35Qdv2JQvNU6"
     get_in_touch: "Ta kontakt"
     standards: "Standarder"
+    prev_slide: "Forrige lysbilde"
+    next_slide: "Neste lysbilde"
 
 nav:
   about:
@@ -163,8 +169,8 @@ cards:
       "no": "Profesjonelle tilkomstteknikkløsninger, inspeksjoner og industrielt arbeid."
     link:
       en: "rope-access/"
-      lt: "darbai-aukstyje/"
-      "no": "tilkomstteknikk/"
+      lt: "lt/darbai-aukstyje/"
+      "no": "no/tilkomstteknikk/"
     btn_text:
       lt: "Plačiau"
       en: "Learn more"
@@ -182,8 +188,8 @@ cards:
       "no": "Omfattende VT, MT, PT, UT og PAUT inspeksjoner for materialintegritet."
     link:
       en: "non-destructive-testing/"
-      lt: "neardomoji-kontrole/"
-      "no": "ikke-destruktiv-proving/"
+      lt: "lt/neardomoji-kontrole/"
+      "no": "no/ikke-destruktiv-proving/"
     btn_text:
       lt: "Plačiau"
       en: "Learn more"
@@ -210,8 +216,8 @@ slides:
       "no": "Om oss"
     link: 
       en: "about-us/"
-      lt: "apie-mus/"
-      "no": "om-oss/"
+      lt: "lt/apie-mus/"
+      "no": "no/om-oss/"
     image: "/images/uptest-neardomoji-kontrole-1.webp"
 
   ndt:
@@ -233,8 +239,8 @@ slides:
       "no": "Les mer"
     link:
       en: "non-destructive-testing/"
-      lt: "neardomoji-kontrole/"
-      "no": "ikke-destruktiv-proving/"
+      lt: "lt/neardomoji-kontrole/"
+      "no": "no/ikke-destruktiv-proving/"
     image: "/images/uptest-neardomoji-kontrole-6.webp"
 
   rope:
@@ -256,8 +262,8 @@ slides:
       "no": "Les mer"
     link:
       en: "rope-access/"
-      lt: "darbai-aukstyje/"
-      "no": "tilkomstteknikk/"
+      lt: "lt/darbai-aukstyje/"
+      "no": "no/tilkomstteknikk/"
     image: "/images/uptest-neardomoji-kontrole-5.webp"
       
   equipment:
@@ -279,8 +285,8 @@ slides:
       "no": "Les mer"
     link:
       en: "equipment/"
-      lt: "nk-iranga-irangos-nuoma/"
-      "no": "ndt-utstyr/"
+      lt: "lt/nk-iranga-irangos-nuoma/"
+      "no": "no/ndt-utstyr/"
     image: "/images/uptest-neardomoji-kontrole-8.webp"
 
   career:
@@ -302,8 +308,8 @@ slides:
       "no": "Søk her"
     link:
       en: "career/"
-      lt: "karjera/"
-      "no": "karriere/"
+      lt: "lt/karjera/"
+      "no": "no/karriere/"
     image: "/images/uptest-neardomoji-kontrole-3.webp"
 
 jobs:
@@ -374,6 +380,14 @@ company:
   company_id_lt: "304412958"
   org_no_no: "922 319 413"
   vat_no_no: "922 319 413 MVA"
+  vat_id_no: "NO922319413MVA"
+  hq_address:
+    street: "Vanagupės g. 22-31"
+    city: "Palanga"
+    postal: "LT-00172"
+    country: "LT"
+  same_as:
+    - "https://rekvizitai.vz.lt/imone/uptest/"
 
 contacts_page:
   en:

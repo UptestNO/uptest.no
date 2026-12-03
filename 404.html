@@ -1,0 +1,52 @@
+---
+layout: page
+lang: en
+permalink: /404.html
+noindex: true
+title: "404 – Page Not Found"
+meta_title: "404 – Page Not Found | Uptest"
+meta_description: "The requested page could not be found on uptest.no."
+---
+
+<div class="space-y-8">
+    <div class="space-y-3">
+        <p class="page-lead">
+            The page you are looking for does not exist or has been moved.
+        </p>
+        <p class="text-sm text-slate-600">
+            Ieškomas puslapis nerastas arba buvo perkeltas. · Siden du leter etter finnes ikke eller har blitt flyttet.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <a href="/" class="feature-card flex flex-col justify-between space-y-3">
+            <div class="space-y-1">
+                <h2 class="feature-card-title">English</h2>
+                <p class="text-sm text-slate-600">Go to the English homepage</p>
+            </div>
+            <span class="feature-card-link">Home <span class="feature-card-arrow" aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="/lt/" class="feature-card flex flex-col justify-between space-y-3">
+            <div class="space-y-1">
+                <h2 class="feature-card-title">Lietuvių</h2>
+                <p class="text-sm text-slate-600">Grįžti į pagrindinį puslapį</p>
+            </div>
+            <span class="feature-card-link">Pradžia <span class="feature-card-arrow" aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="/no/" class="feature-card flex flex-col justify-between space-y-3">
+            <div class="space-y-1">
+                <h2 class="feature-card-title">Norsk</h2>
+                <p class="text-sm text-slate-600">Gå til forsiden på norsk</p>
+            </div>
+            <span class="feature-card-link">Forside <span class="feature-card-arrow" aria-hidden="true">&rarr;</span></span>
+        </a>
+    </div>
+
+    {% include cta-box.html
+        title="Looking for Something Specific?"
+        description="Contact our team directly and we will help you find the service, equipment, or information you need."
+        btn_text="Contacts"
+    %}
+</div>

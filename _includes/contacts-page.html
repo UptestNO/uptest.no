@@ -17,7 +17,7 @@
             </svg>
         </div>
         <div class="space-y-1 min-w-0 flex-1">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-brand-700">{{ c.phone_label }}</h3>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-brand-700">{{ c.phone_label }}</h2>
             <p class="text-base font-bold text-slate-900 tracking-tight truncate">{{ c.phone_formatted }}</p>
             <span class="text-xs font-semibold text-brand-600 group-hover:underline inline-flex items-center gap-1 pt-1">{{ c.phone_action | default: cp.phone_action }} <span class="group-hover:translate-x-1 transition-transform" aria-hidden="true">&rarr;</span></span>
         </div>
@@ -31,7 +31,7 @@
             </svg>
         </div>
         <div class="space-y-1 min-w-0 flex-1">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-brand-700">{{ c.email_label }}</h3>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-brand-700">{{ c.email_label }}</h2>
             <p class="text-base font-bold text-slate-900 tracking-tight truncate">{{ c.email }}</p>
             <span class="text-xs font-semibold text-brand-600 group-hover:underline inline-flex items-center gap-1 pt-1">{{ c.email_action | default: cp.email_action }} <span class="group-hover:translate-x-1 transition-transform" aria-hidden="true">&rarr;</span></span>
         </div>
@@ -46,7 +46,7 @@
             </svg>
         </div>
         <div class="space-y-1 min-w-0 flex-1">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-brand-700">{{ c.hq_label }}</h3>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-brand-700">{{ c.hq_label }}</h2>
             <p class="text-base font-bold text-slate-900 tracking-tight truncate">{{ c.hq }}</p>
             <span class="text-xs font-semibold text-brand-600 group-hover:underline inline-flex items-center gap-1 pt-1">{{ c.hq_action | default: cp.hq_action }} <span class="group-hover:translate-x-1 transition-transform" aria-hidden="true">&rarr;</span></span>
         </div>
@@ -58,17 +58,17 @@
 
     <!-- Biurų adresai -->
     <div class="info-panel p-8 space-y-6">
-        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+        <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
             <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
             </svg>
             {{ cp.offices_title }}
-        </h3>
+        </h2>
 
         <div class="space-y-6">
             {% for office in cp.offices %}
             <div class="border-l-4 border-brand-500 pl-4 space-y-1">
-                <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wide">{{ office.name }}</h4>
+                <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide">{{ office.name }}</h3>
                 <p class="text-slate-600 text-sm">{{ office.address }}</p>
             </div>
             {% endfor %}
@@ -84,12 +84,12 @@
 
     <!-- Įmonės rekvizitai -->
     <div class="info-panel p-8 space-y-6">
-        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+        <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
             <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
             </svg>
             {{ cp.details_title }}
-        </h3>
+        </h2>
 
         <div class="space-y-4 text-sm">
             {% for row in cp.labels %}

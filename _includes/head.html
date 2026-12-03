@@ -10,7 +10,7 @@
     {% assign og_img = page.og_image | default: "/images/uptest-og-rust.jpg" %}
     {% assign og_img_alt = page.og_image_alt | default: page.og_title | default: page.title %}
 
-    {% if page.active == false %}
+    {% if page.active == false or page.noindex %}
     <meta name="robots" content="noindex, follow">
     {% endif %}
 
@@ -18,10 +18,11 @@
     <meta name="description" content="{{ meta_desc }}">
     {% endif %}
 
+    {% assign seo_data = site.data.data %}
     {% assign canonical_url = page.url | replace: 'index.html', '' | absolute_url %}
+    {% unless page.noindex %}
     <link rel="canonical" href="{{ canonical_url }}">
 
-    {% assign seo_data = site.data.data %}
     {% assign default_alt_url = "" %}
     {% if page.layout == 'job' %}
         {% if page.job_id %}
@@ -59,6 +60,7 @@
     <link rel="alternate" hreflang="x-default" href="{{ default_alt_url }}">
         {% endif %}
     {% endif %}
+    {% endunless %}
 
     <!-- Open Graph / Social Media Žymos -->
     <meta property="og:title" content="{{ page.og_title | default: page.title }}">
@@ -107,3 +109,68 @@
     <link rel="preload" href="{{ '/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
     {% endif %}
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+    {% if page.layout == 'home' %}
+    {% assign org_common = seo_data.common[page.lang] %}
+    {% assign org_company = seo_data.company %}
+    {% assign org_id = site.url | append: "/#organization" %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": {{ org_id | jsonify }},
+      "name": "Uptest",
+      "legalName": {{ org_company.legal_name | jsonify }},
+      "url": {{ site.url | jsonify }},
+      {% if meta_desc %}"description": {{ meta_desc | jsonify }},{% endif %}
+      "logo": {
+        "@type": "ImageObject",
+        "url": {{ "/images/uptest-logo.png" | absolute_url | jsonify }},
+        "width": 500,
+        "height": 192
+      },
+      "image": {{ "/images/uptest-og-rust.jpg" | absolute_url | jsonify }},
+      "email": {{ org_common.email | jsonify }},
+      "telephone": {{ org_common.phone | jsonify }},
+      "taxID": {{ org_company.company_id_lt | jsonify }},
+      "vatID": {{ org_company.vat_id_no | jsonify }},
+      {% if org_company.same_as and org_company.same_as.size > 0 %}
+      "sameAs": {{ org_company.same_as | jsonify }},
+      {% endif %}
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": {{ org_company.hq_address.street | jsonify }},
+        "addressLocality": {{ org_company.hq_address.city | jsonify }},
+        "postalCode": {{ org_company.hq_address.postal | jsonify }},
+        "addressCountry": {{ org_company.hq_address.country | jsonify }}
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": {{ org_common.phone | jsonify }},
+          "email": {{ org_common.email | jsonify }},
+          "contactType": "customer service",
+          "availableLanguage": ["en", "lt", "nb"]
+        },
+        {
+          "@type": "ContactPoint",
+          "email": {{ org_common.career_email | default: org_common.email | jsonify }},
+          "contactType": "recruitment",
+          "availableLanguage": ["en", "lt", "nb"]
+        }
+      ],
+      "areaServed": [
+        { "@type": "Country", "name": "Norway" },
+        { "@type": "Country", "name": "Lithuania" },
+        { "@type": "Place", "name": "Europe" }
+      ],
+      "knowsAbout": [
+        "Non-Destructive Testing (NDT)",
+        "Industrial Rope Access",
+        "Ultrasonic Testing",
+        "Radiographic Testing",
+        "NDT Equipment Rental"
+      ]
+    }
+    </script>
+    {% endif %}

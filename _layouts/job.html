@@ -28,6 +28,7 @@
       {% if page.employment_type %}"employmentType": {{ page.employment_type | jsonify }},{% endif %}
       "hiringOrganization": {
         "@type": "Organization",
+        "@id": {{ site.url | append: "/#organization" | jsonify }},
         "name": {{ c.company | jsonify }},
         "sameAs": {{ site.url | jsonify }},
         "logo": {{ "/images/uptest-logo.png" | absolute_url | jsonify }}
