@@ -26,7 +26,7 @@
 
     <!-- Viršutinė pagalbinė juosta: kalbos pasirinkimas + sertifikatai ir galerija su ikonomis -->
     <div class="bg-slate-100 text-slate-600 text-xs border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex justify-between items-stretch gap-4">
+        <div class="max-w-7xl mx-auto px-0 sm:px-6 lg:px-8 flex justify-between items-stretch gap-2 sm:gap-4">
 
             <!-- Kalbų perjungimas (pilno aukščio kortelės) -->
             <nav aria-label="{{ data.common[page.lang].language }}" class="flex items-stretch text-[11px] sm:text-xs">
@@ -47,7 +47,7 @@
                     {% endif %}
 
                     <a href="{{ site.baseurl }}/{{ target_link }}"
-                       class="inline-flex items-center px-3 py-2 border-x transition-colors {% if page.lang == lang.code %}bg-white border-slate-200 text-brand-700 font-semibold -mb-px relative z-10{% else %}border-transparent font-medium text-slate-600 hover:text-slate-900 hover:bg-white/60{% endif %}"{% if page.lang == lang.code %} aria-current="true"{% endif %}>
+                       class="inline-flex items-center px-3 py-2 border-x first:border-l-0 sm:first:border-l transition-colors {% if page.lang == lang.code %}bg-slate-200/75 border-slate-300/60 text-brand-700 font-semibold{% else %}border-transparent font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-200/40{% endif %}"{% if page.lang == lang.code %} aria-current="true"{% endif %}>
                         <span class="sm:hidden">{{ lang.label }}</span>
                         <span class="hidden sm:inline">{{ lang.name }}</span>
                     </a>
@@ -67,7 +67,7 @@
                                 {% assign is_active = true %}
                             {% endif %}
                             <a href="{{ site.baseurl }}/{{ item.link[page.lang] }}"
-                               class="inline-flex items-center gap-1.5 px-3 py-2 border-x transition-colors {% if is_active %}bg-white border-slate-200 text-brand-700 font-semibold -mb-px relative z-10{% else %}border-transparent font-medium text-slate-600 hover:text-slate-900 hover:bg-white/60{% endif %}"{% if is_active %} aria-current="page"{% endif %}>
+                               class="inline-flex items-center gap-1.5 px-3 py-2 border-x transition-colors {% if is_active %}bg-slate-200/75 border-slate-300/60 text-brand-700 font-semibold{% else %}border-transparent font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-200/40{% endif %}"{% if is_active %} aria-current="page"{% endif %}>
                                 {% if key == 'certificates' %}
                                 <svg class="w-3.5 h-3.5 flex-shrink-0 {% if is_active %}text-brand-600{% else %}text-slate-400{% endif %}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/>
@@ -90,7 +90,7 @@
                     {% assign hiring_active = true %}
                 {% endif %}
                 <a href="{{ site.baseurl }}/{{ data.nav.career.link[page.lang] }}"
-                   class="inline-flex items-center gap-1.5 px-3 py-2 border-x text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-colors {% if hiring_active %}bg-white border-slate-200 text-brand-700 -mb-px relative z-10{% else %}bg-brand-50/90 border-brand-200/80 text-brand-800 hover:bg-white hover:border-slate-200 hover:text-brand-700{% endif %}"{% if hiring_active %} aria-current="page"{% endif %}>
+                   class="inline-flex items-center gap-1.5 px-3 py-2 border-x border-r-0 sm:border-r text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-colors {% if hiring_active %}bg-slate-200/75 border-slate-300/60 text-brand-700{% else %}bg-brand-50 border-brand-200/80 text-brand-800 hover:bg-brand-100/70 hover:text-brand-900{% endif %}"{% if hiring_active %} aria-current="page"{% endif %}>
                     <span class="relative flex h-2 w-2 flex-shrink-0" aria-hidden="true">
                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
