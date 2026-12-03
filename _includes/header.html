@@ -16,8 +16,9 @@
 {% endfor %}
 
 {% assign contacts_item = data.nav.contacts %}
+{% assign contacts_url = contacts_item.link[page.lang] | prepend: '/' %}
 {% assign contacts_active = false %}
-{% if page.current_page == 'contacts' or page.url == contacts_item.link[page.lang] %}
+{% if page.current_page == 'contacts' or page.url == contacts_url %}
     {% assign contacts_active = true %}
 {% endif %}
 
@@ -53,15 +54,16 @@
                 {% endfor %}
             </nav>
 
-            <!-- Dešinė pusė: Sertifikatai ir galerija (sm+) + greiti skambučio ir el. pašto mygtukai -->
+            <!-- Dešinė pusė: Sertifikatai ir galerija (sm+) + dinaminė „Ieškome specialistų“ žyma -->
             <div class="flex items-center gap-1.5 text-xs">
                 <div class="hidden sm:flex items-center gap-1.5">
                     {% for nav_item in data.nav %}
                         {% assign key = nav_item[0] %}
                         {% assign item = nav_item[1] %}
                         {% if item.secondary %}
+                            {% assign item_url = item.link[page.lang] | prepend: '/' %}
                             {% assign is_active = false %}
-                            {% if page.current_page == key or page.url == item.link[page.lang] %}
+                            {% if page.current_page == key or page.url == item_url %}
                                 {% assign is_active = true %}
                             {% endif %}
                             <a href="{{ site.baseurl }}/{{ item.link[page.lang] }}"
@@ -123,8 +125,9 @@
                     {% for nav_item in data.nav %}
                         {% assign item = nav_item[1] %}
                         {% unless item.secondary or item.highlight %}
+                            {% assign item_url = item.link[page.lang] | prepend: '/' %}
                             {% assign is_active = false %}
-                            {% if page.current_page == nav_item[0] or page.url == item.link[page.lang] %}
+                            {% if page.current_page == nav_item[0] or page.url == item_url %}
                                 {% assign is_active = true %}
                             {% elsif page.layout == 'job' and nav_item[0] == 'career' %}
                                 {% assign is_active = true %}
@@ -160,13 +163,14 @@
             {% for nav_item in data.nav %}
                 {% assign item = nav_item[1] %}
                 {% unless item.secondary or item.highlight %}
+                    {% assign item_url = item.link[page.lang] | prepend: '/' %}
                     {% assign is_active = false %}
-                    {% if page.current_page == nav_item[0] or page.url == item.link[page.lang] %}
+                    {% if page.current_page == nav_item[0] or page.url == item_url %}
                         {% assign is_active = true %}
                     {% elsif page.layout == 'job' and nav_item[0] == 'career' %}
                         {% assign is_active = true %}
                     {% endif %}
-                    <a href="{{ site.baseurl }}/{{ item.link[page.lang] }}" class="block px-4 py-2.5 rounded-lg text-sm font-semibold {% if is_active %}text-brand-700 bg-brand-50 font-bold{% else %}text-slate-700 hover:text-brand-700 hover:bg-slate-50{% endif %} transition-colors">
+                    <a href="{{ site.baseurl }}/{{ item.link[page.lang] }}" class="block px-4 py-2.5 rounded-lg text-sm font-semibold {% if is_active %}text-brand-700 bg-brand-50 font-bold{% else %}text-slate-700 hover:text-brand-700 hover:bg-slate-50{% endif %} transition-colors"{% if is_active %} aria-current="page"{% endif %}>
                         {{ item.title[page.lang] }}
                     </a>
                 {% endunless %}
@@ -177,11 +181,12 @@
                     {% assign key = nav_item[0] %}
                     {% assign item = nav_item[1] %}
                     {% if item.secondary %}
+                        {% assign item_url = item.link[page.lang] | prepend: '/' %}
                         {% assign is_active = false %}
-                        {% if page.current_page == key or page.url == item.link[page.lang] %}
+                        {% if page.current_page == key or page.url == item_url %}
                             {% assign is_active = true %}
                         {% endif %}
-                        <a href="{{ site.baseurl }}/{{ item.link[page.lang] }}" class="flex items-center gap-2.5 px-4 py-2 rounded-lg text-sm font-medium transition-colors {% if is_active %}font-bold text-brand-700 bg-brand-50{% else %}text-slate-600 hover:text-brand-700 hover:bg-slate-50{% endif %}">
+                        <a href="{{ site.baseurl }}/{{ item.link[page.lang] }}" class="flex items-center gap-2.5 px-4 py-2 rounded-lg text-sm font-medium transition-colors {% if is_active %}font-bold text-brand-700 bg-brand-50{% else %}text-slate-600 hover:text-brand-700 hover:bg-slate-50{% endif %}"{% if is_active %} aria-current="page"{% endif %}>
                             {% if key == 'certificates' %}
                             <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/>
@@ -198,7 +203,7 @@
             </div>
 
             <div class="pt-2">
-                <a href="{{ site.baseurl }}/{{ contacts_item.link[page.lang] }}" class="flex items-center justify-center w-full px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 transition-colors">
+                <a href="{{ site.baseurl }}/{{ contacts_item.link[page.lang] }}" class="flex items-center justify-center w-full px-4 py-2.5 rounded-lg text-sm font-semibold text-white transition-colors {% if contacts_active %}bg-brand-700 ring-2 ring-brand-500/30{% else %}bg-brand-600 hover:bg-brand-700{% endif %}"{% if contacts_active %} aria-current="page"{% endif %}>
                     {{ contacts_item.title[page.lang] }}
                 </a>
             </div>

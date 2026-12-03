@@ -24,6 +24,7 @@
     <link rel="canonical" href="{{ canonical_url }}">
 
     {% assign default_alt_url = "" %}
+    {% assign first_alt_url = "" %}
     {% if page.layout == 'job' %}
         {% if page.job_id %}
             {% assign peer_jobs = site.jobs | where: "job_id", page.job_id %}
@@ -33,10 +34,12 @@
                     {% assign alt_url = peer.url | replace: 'index.html', '' | absolute_url %}
                     {% assign hreflang_code = lang.code %}
                     {% if lang.code == 'no' %}{% assign hreflang_code = 'nb' %}{% endif %}
+                    {% if first_alt_url == "" %}{% assign first_alt_url = alt_url %}{% endif %}
                     {% if lang.code == 'en' %}{% assign default_alt_url = alt_url %}{% endif %}
     <link rel="alternate" hreflang="{{ hreflang_code }}" href="{{ alt_url }}">
                 {% endif %}
             {% endfor %}
+            {% if default_alt_url == "" %}{% assign default_alt_url = first_alt_url %}{% endif %}
             {% if default_alt_url != "" %}
     <link rel="alternate" hreflang="x-default" href="{{ default_alt_url }}">
             {% endif %}
@@ -110,19 +113,17 @@
     {% endif %}
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
-    {% if page.layout == 'home' %}
+    {% if page.layout == 'home' or page.current_page == 'contacts' %}
     {% assign org_common = seo_data.common[page.lang] %}
     {% assign org_company = seo_data.company %}
     {% assign org_id = site.url | append: "/#organization" %}
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
+    {% capture org_entity_body %}
       "@type": "Organization",
       "@id": {{ org_id | jsonify }},
       "name": "Uptest",
       "legalName": {{ org_company.legal_name | jsonify }},
       "url": {{ site.url | jsonify }},
-      {% if meta_desc %}"description": {{ meta_desc | jsonify }},{% endif %}
+      {% if page.layout == 'home' and meta_desc %}"description": {{ meta_desc | jsonify }},{% endif %}
       "logo": {
         "@type": "ImageObject",
         "url": {{ "/images/uptest-logo.png" | absolute_url | jsonify }},
@@ -132,7 +133,18 @@
       "image": {{ "/images/uptest-og-rust.jpg" | absolute_url | jsonify }},
       "email": {{ org_common.email | jsonify }},
       "telephone": {{ org_common.phone | jsonify }},
-      "taxID": {{ org_company.company_id_lt | jsonify }},
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "LT Company ID",
+          "value": {{ org_company.company_id_lt | jsonify }}
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "NO Org. No.",
+          "value": {{ org_company.org_no_no | jsonify }}
+        }
+      ],
       "vatID": {{ org_company.vat_id_no | jsonify }},
       {% if org_company.same_as and org_company.same_as.size > 0 %}
       "sameAs": {{ org_company.same_as | jsonify }},
@@ -144,7 +156,38 @@
         "postalCode": {{ org_company.hq_address.postal | jsonify }},
         "addressCountry": {{ org_company.hq_address.country | jsonify }}
       },
+      "location": [
+        {
+          "@type": "Place",
+          "name": "Palanga Headquarters",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": {{ org_company.hq_address.street | jsonify }},
+            "addressLocality": {{ org_company.hq_address.city | jsonify }},
+            "postalCode": {{ org_company.hq_address.postal | jsonify }},
+            "addressCountry": {{ org_company.hq_address.country | jsonify }}
+          }
+        },
+        {
+          "@type": "Place",
+          "name": "Vilnius Office",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": {{ org_company.vilnius_address.street | jsonify }},
+            "addressLocality": {{ org_company.vilnius_address.city | jsonify }},
+            "postalCode": {{ org_company.vilnius_address.postal | jsonify }},
+            "addressCountry": {{ org_company.vilnius_address.country | jsonify }}
+          }
+        }
+      ],
       "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": {{ org_company.director_phone | default: org_common.phone | jsonify }},
+          "email": {{ org_company.director_email | default: org_common.email | jsonify }},
+          "contactType": "sales",
+          "availableLanguage": ["en", "lt", "nb"]
+        },
         {
           "@type": "ContactPoint",
           "telephone": {{ org_common.phone | jsonify }},
@@ -171,6 +214,30 @@
         "Radiographic Testing",
         "NDT Equipment Rental"
       ]
+    {% endcapture %}
+    {% if page.layout == 'home' %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      {{ org_entity_body }}
     }
     </script>
+    {% else %}
+    {% assign contact_lang = page.lang %}
+    {% if page.lang == 'no' %}{% assign contact_lang = 'nb' %}{% endif %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      "@id": {{ canonical_url | append: "#contactpage" | jsonify }},
+      "url": {{ canonical_url | jsonify }},
+      "name": {{ page.meta_title | default: page.title | jsonify }},
+      {% if meta_desc %}"description": {{ meta_desc | jsonify }},{% endif %}
+      "inLanguage": {{ contact_lang | jsonify }},
+      "mainEntity": {
+        {{ org_entity_body }}
+      }
+    }
+    </script>
+    {% endif %}
     {% endif %}

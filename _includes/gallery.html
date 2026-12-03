@@ -65,7 +65,7 @@
 
     <!-- Nuotrauka, aprašymas ir indeksas -->
     <div class="w-full h-full flex flex-col items-center justify-center relative px-12 sm:px-20 py-10 gap-3">
-        <img id="lightbox-img" src="" alt="" class="max-h-[80vh] max-w-[90vw] object-contain rounded shadow-2xl">
+        <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="max-h-[80vh] max-w-[90vw] object-contain rounded shadow-2xl">
         <p id="lightbox-caption" class="text-white/90 text-xs sm:text-sm text-center max-w-2xl leading-snug"></p>
         <p id="lightbox-counter" class="text-white/60 text-xs font-medium tabular-nums"></p>
     </div>
@@ -137,6 +137,21 @@
             if (e.key === 'Escape') closeLightbox();
             if (e.key === 'ArrowLeft') changeSlide(-1);
             if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'Tab') {
+                const focusables = Array.from(modal.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'));
+                if (!focusables.length) return;
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                if (e.shiftKey) {
+                    if (document.activeElement === first || !modal.contains(document.activeElement)) {
+                        e.preventDefault();
+                        last.focus();
+                    }
+                } else if (document.activeElement === last || !modal.contains(document.activeElement)) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
         }
     });
 

@@ -1,7 +1,8 @@
 {% assign data = site.data.data %}
+{% assign html_lang = page.lang %}{% if page.lang == 'no' %}{% assign html_lang = 'nb' %}{% endif %}
 
 <!DOCTYPE html>
-<html lang="{{ page.lang }}" class="scroll-smooth">
+<html lang="{{ html_lang }}" class="scroll-smooth">
     
 <head>
     {% include head.html %}

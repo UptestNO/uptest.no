@@ -16,7 +16,9 @@ employment_type: ["CONTRACTOR", "FULL_TIME"]
 employment_type_display: "Prosjektbasert (mulighet for fast)"
 
 location_display: "Norge, oljeplattformer (Bergen, Stavanger)"
-location_city: "Bergen, Stavanger"
+location_cities:
+  - "Bergen"
+  - "Stavanger"
 location_country: "NO"
 ---
 

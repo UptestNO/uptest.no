@@ -55,11 +55,13 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1 pt-3 border-t border-slate-100 text-[13px] sm:text-sm font-medium text-slate-700">
-            <span class="inline-flex items-center gap-1.5 text-slate-600">
-                <svg class="w-4 h-4 text-brand-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                </svg>
-                <span>{{ cp.career_email_label }}</span>
+            <span class="inline-flex items-center text-slate-600">
+                <a href="{{ site.baseurl }}/{{ site.data.data.nav.career.link[page.lang] }}" class="inline-flex items-center gap-1.5 hover:text-brand-700 transition-colors group">
+                    <svg class="w-4 h-4 text-brand-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    <span class="underline decoration-slate-300 underline-offset-2 group-hover:decoration-brand-600">{{ cp.career_email_label | remove: ':' }}</span>
+                </a><span aria-hidden="true">:</span>
             </span>
             <a href="mailto:{{ c.career_email }}" class="font-semibold text-slate-900 hover:text-brand-700 transition-colors whitespace-nowrap">
                 {{ c.career_email }}
@@ -91,7 +93,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
                     </svg>
-                    <span>{{ c.hq_action | default: cp.hq_action }}<span class="sr-only"> – {{ office.name }}</span></span>
+                    <span>{{ cp.hq_action }}<span class="sr-only"> – {{ office.name }}</span></span>
                     <span aria-hidden="true">&rarr;</span>
                 </a>
                 {% endif %}

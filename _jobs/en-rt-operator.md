@@ -16,7 +16,9 @@ employment_type: ["CONTRACTOR", "FULL_TIME"]
 employment_type_display: "Project-based (Full-time possible)"
 
 location_display: "Norway, Offshore (Bergen, Stavanger)"
-location_city: "Bergen, Stavanger"
+location_cities:
+  - "Bergen"
+  - "Stavanger"
 location_country: "NO"
 ---
 

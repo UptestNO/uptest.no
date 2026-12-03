@@ -22,17 +22,16 @@ common:
     rights: "All rights reserved."
     phone_label: "Phone"
     phone: "+37068889229"
-    phone_formatted: "+370 (688) 89229"
+    phone_formatted: "+370 688 89229"
     email_label: "E-mail"
     email: "info@uptest.no"
     career_email: "cv@uptest.no"
-    hq_label: "Headquarters"
-    hq: "Palanga, Lithuania"
-    hq_link: "https://maps.app.goo.gl/hGXkK35Qdv2JQvNU6"
     get_in_touch: "Get in Touch"
     standards: "Standards"
     prev_slide: "Previous slide"
     next_slide: "Next slide"
+    pause_slide: "Pause slideshow"
+    play_slide: "Play slideshow"
     
   lt:
     language: "Kalba"
@@ -41,17 +40,16 @@ common:
     rights: "Visos teisės saugomos."
     phone_label: "Telefonas"
     phone: "+37068889229"
-    phone_formatted: "+370 (688) 89229"
+    phone_formatted: "+370 688 89229"
     email_label: "El. paštas"
     email: "info@uptest.no"
     career_email: "cv@uptest.no"
-    hq_label: "Pagrindinis biuras"
-    hq: "Palanga, Lietuva"
-    hq_link: "https://maps.app.goo.gl/hGXkK35Qdv2JQvNU6"
     get_in_touch: "Susisiekite su mumis"
     standards: "Standartai"
     prev_slide: "Ankstesnė skaidrė"
     next_slide: "Kita skaidrė"
+    pause_slide: "Pristabdyti skaidres"
+    play_slide: "Paleisti skaidres"
   
   "no":
     language: "Språk"
@@ -60,17 +58,16 @@ common:
     rights: "Alle rettigheter reservert."
     phone_label: "Telefon"
     phone: "+37068889229"
-    phone_formatted: "+370 (688) 89229"
+    phone_formatted: "+370 688 89229"
     email_label: "E-post"
     email: "info@uptest.no"
     career_email: "cv@uptest.no"
-    hq_label: "Hovedkontor"
-    hq: "Palanga, Litauen"
-    hq_link: "https://maps.app.goo.gl/hGXkK35Qdv2JQvNU6"
     get_in_touch: "Ta kontakt"
     standards: "Standarder"
     prev_slide: "Forrige lysbilde"
     next_slide: "Neste lysbilde"
+    pause_slide: "Sett lysbildefremvisning på pause"
+    play_slide: "Start lysbildefremvisning"
 
 nav:
   about:
@@ -106,7 +103,7 @@ nav:
   equipment:
     title:
       en: "Equipment Rental"
-      lt: "NK įranga"
+      lt: "NDT įranga"
       "no": "NDT-utstyr"
     link:
       en: "equipment/"
@@ -179,13 +176,13 @@ cards:
 
   - id: ndt
     title:
-      lt: "Neardomieji bandymai"
+      lt: "Neardomoji kontrolė"
       en: "NDT Inspection"
-      "no": "NDT Inspeksjon"
+      "no": "NDT-inspeksjon"
     desc:
-      lt: "Visapusiškos VT, MT, PT, UT ir PAUT patikros medžiagų vientisumui."
-      en: "Comprehensive VT, MT, PT, UT, and PAUT inspections for material integrity."
-      "no": "Omfattende VT, MT, PT, UT og PAUT inspeksjoner for materialintegritet."
+      lt: "Visapusiškos VT, MT, PT, ET, UT, RT, PAUT ir TOFD patikros medžiagų vientisumui."
+      en: "Comprehensive VT, MT, PT, ET, UT, RT, PAUT, and TOFD inspections for material integrity."
+      "no": "Omfattende inspeksjoner innen VT, MT, PT, ET, UT, RT, PAUT og TOFD for materialintegritet."
     link:
       en: "non-destructive-testing/"
       lt: "lt/neardomoji-kontrole/"
@@ -247,7 +244,7 @@ slides:
     badge:
       en: "Height Access Solutions"
       lt: "Aukštalipių paslaugos"
-      "no": "Tilgangsløsninger"
+      "no": "Tilkomstløsninger"
     title:
       en: "Industrial Rope Access"
       lt: "Darbai aukštyje"
@@ -380,7 +377,7 @@ company:
   director_phone: "+37068889229"
   director_phone_formatted: "+370 688 89229"
   director_email: "andrius@uptest.no"
-  legal_name: 'UAB “Uptest”'
+  legal_name: 'UAB „Uptest“'
   company_id_lt: "304412958"
   org_no_no: "922 319 413"
   vat_no_no: "922 319 413 MVA"
@@ -390,30 +387,31 @@ company:
     city: "Palanga"
     postal: "LT-00172"
     country: "LT"
+  vilnius_address:
+    street: "Pulko g. 3-151"
+    city: "Vilnius"
+    postal: "LT-08221"
+    country: "LT"
   same_as:
     - "https://rekvizitai.vz.lt/imone/uptest/"
 
 contacts_page:
   en:
-    intro_title: "Get in Touch With Us"
     intro_desc: "Contact our team for professional NDT inspection services, equipment rentals, project consultations, or career applications across Lithuania and Norway."
-    phone_action: "Call us directly"
     services_contact_title: "Services & Projects"
     email_title: "General Inquiries"
     email_subtitle: "Office & administration"
     career_email_label: "Careers:"
-    email_action: "Send a message"
     hq_action: "Open in Google Maps"
     offices_title: "Our Offices"
     offices:
       - name: "Palanga Headquarters"
-        address: "Vanagupes st. 22-31, LT-00172 Palanga, Lithuania"
+        address: "Vanagupės St. 22-31, LT-00172 Palanga, Lithuania"
         map_link: "https://maps.app.goo.gl/hGXkK35Qdv2JQvNU6"
       - name: "Vilnius Office"
-        address: "Pulko str. 3–151, LT-08221 Vilnius, Lithuania"
+        address: "Pulko St. 3-151, LT-08221 Vilnius, Lithuania"
         map_link: "https://maps.app.goo.gl/CYzEkgsoWR9dzPqA8"
     director_role: "Managing Director"
-    director_label: "Director:"
     details_title: "Company Details & Registration"
     labels:
       org_no_no: "Uptest NUF (Norway) Org. No."
@@ -422,14 +420,11 @@ contacts_page:
       company_id_lt: "Lithuanian Company ID"
     details_note: "Official registered entity operating under Lithuanian and Norwegian jurisdictions for professional NDT and inspection services."
   lt:
-    intro_title: "Susisiekite su mumis"
     intro_desc: "Susisiekite su mūsų komanda dėl profesionalių NDT patikros paslaugų, įrangos nuomos, projektų konsultacijų ar karjeros galimybių Lietuvoje ir Norvegijoje."
-    phone_action: "Skambinkite mums tiesiogiai"
     services_contact_title: "Paslaugos ir projektai"
     email_title: "Bendri klausimai"
     email_subtitle: "Biuras ir administracija"
     career_email_label: "Karjera:"
-    email_action: "Siųsti žinutę"
     hq_action: "Atidaryti „Google Maps“"
     offices_title: "Mūsų biurai"
     offices:
@@ -437,10 +432,9 @@ contacts_page:
         address: "Vanagupės g. 22-31, LT-00172 Palanga, Lietuva"
         map_link: "https://maps.app.goo.gl/hGXkK35Qdv2JQvNU6"
       - name: "Vilniaus biuras"
-        address: "Pulko g. 3–151, LT-08221 Vilnius, Lietuva"
+        address: "Pulko g. 3-151, LT-08221 Vilnius, Lietuva"
         map_link: "https://maps.app.goo.gl/CYzEkgsoWR9dzPqA8"
     director_role: "Direktorius"
-    director_label: "Vadovas:"
     details_title: "Įmonės rekvizitai ir registracija"
     labels:
       legal_name: "Teisinis pavadinimas"
@@ -449,14 +443,11 @@ contacts_page:
       vat_no_no: "Norvegijos PVM kodas"
     details_note: "Oficialus registruotas subjektas, teikiantis profesionalias NDT ir patikros paslaugas pagal Lietuvos ir Norvegijos jurisdikcijas."
   "no":
-    intro_title: "Ta kontakt med oss"
     intro_desc: "Kontakt teamet vårt for profesjonelle NDT-inspeksjonstjenester, utleie av utstyr, prosjektkonsultasjoner eller karrieremuligheter i Litauen og Norge."
-    phone_action: "Ring oss direkte"
     services_contact_title: "Tjenester og prosjekter"
     email_title: "Generelle henvendelser"
     email_subtitle: "Kontor og administrasjon"
     career_email_label: "Karriere:"
-    email_action: "Send en melding"
     hq_action: "Åpne i Google Maps"
     offices_title: "Våre kontorer"
     offices:
@@ -464,10 +455,9 @@ contacts_page:
         address: "Vanagupės g. 22-31, LT-00172 Palanga, Litauen"
         map_link: "https://maps.app.goo.gl/hGXkK35Qdv2JQvNU6"
       - name: "Kontor i Vilnius"
-        address: "Pulko g. 3–151, LT-08221 Vilnius, Litauen"
+        address: "Pulko g. 3-151, LT-08221 Vilnius, Litauen"
         map_link: "https://maps.app.goo.gl/CYzEkgsoWR9dzPqA8"
     director_role: "Daglig leder"
-    director_label: "Daglig leder:"
     details_title: "Foretaksdetaljer og registrering"
     labels:
       org_no_no: "Uptest NUF (Norge) Org. nr."
@@ -538,7 +528,7 @@ gallery_captions:
     "no": "Lavender International NDT penetrantkontroll (PT nivå 2, PCN) kursbevis"
   08-uptest-ndt-eddy-current-et-level-2:
     en: "Lavender International NDT Eddy Current Inspection – Welds (ET Level 2, PCN) Certificate of Training"
-    lt: "Lavender International NDT sūkurinių srovių suvirinimo siūlių kontrolės (ET 2 lygis, PCN) sertifikatas"
+    lt: "Lavender International NDT sūkurinių srovių suvirinimo siūlių kontrolės (ET 2 lygis, PCN) mokymų sertifikatas"
     "no": "Lavender International NDT virvelstrømskontroll av sveiser (ET nivå 2, PCN) kursbevis"
   09-uptest-bp-hms-offshore-safety-diploma:
     en: "BP HMS Verification Offshore Safety & HSE Directives Diploma"
