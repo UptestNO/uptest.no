@@ -34,19 +34,19 @@
     @apply text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight;
   }
   .info-panel {
-    @apply bg-white rounded-xl p-6 sm:p-8 border border-slate-200/90 shadow-sm;
+    @apply bg-white p-6 sm:p-8 border border-slate-200;
   }
   .info-card {
-    @apply bg-white rounded-xl p-6 border border-slate-200/90 shadow-sm;
+    @apply bg-white p-6 border border-slate-200;
   }
   .info-card-title {
     @apply text-base sm:text-lg font-bold text-slate-900 tracking-tight;
   }
   .ndt-badge {
-    @apply inline-flex items-center px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 border border-brand-200/80 font-mono text-xs font-bold tracking-wider;
+    @apply inline-flex items-center px-2 py-0.5 bg-brand-50 text-brand-700 border border-brand-200/80 font-mono text-xs font-bold tracking-wider;
   }
   .feature-card {
-    @apply bg-white rounded-xl p-6 border border-slate-200/90 hover:border-brand-500 hover:shadow-md transition-all duration-200;
+    @apply bg-white p-6 border border-slate-200 hover:border-brand-600 hover:bg-slate-50/40 transition-colors duration-200;
   }
   .feature-card-title {
     @apply text-lg font-bold text-slate-900 transition-colors;

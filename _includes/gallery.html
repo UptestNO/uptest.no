@@ -22,7 +22,7 @@
                     {% endif %}
                     {% capture item_json %}{"src":{{ img_src | jsonify }},"alt":{{ img_alt | jsonify }}}{% endcapture %}
                     {% assign img_items = img_items | push: item_json %}
-                    <figure class="m-0 bg-white rounded-xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-md hover:border-brand-500/60 transition-all duration-200 group">
+                    <figure class="m-0 bg-white overflow-hidden border border-slate-200 hover:border-brand-600 transition-colors duration-200 group">
                         <button type="button"
                                 onclick="openLightbox({{ idx }})"
                                 aria-label="{{ gui.open_prefix }} {{ img_alt | escape }}"
@@ -41,7 +41,7 @@
     </div>
 
     {% if idx == 0 %}
-    <div class="text-center py-8 text-slate-500 bg-slate-50 rounded-xl border border-slate-200/90">
+    <div class="text-center py-8 text-slate-500 bg-slate-50 border border-slate-200">
         <p class="text-sm">{{ gui.empty }} <strong>{{ page.gallery_folder }}</strong></p>
     </div>
     {% endif %}
@@ -50,14 +50,14 @@
 <!-- Lightbox Modalinis Langas -->
 <div id="lightbox-modal" role="dialog" aria-modal="true" aria-label="{{ page.title | escape }}" class="fixed inset-0 z-[999999] bg-black/95 hidden flex flex-col items-center justify-center p-2 sm:p-4 backdrop-blur-md">
     <!-- Uždarymo mygtukas -->
-    <button id="lightbox-close-btn" type="button" onclick="closeLightbox()" aria-label="{{ gui.close }}" class="absolute top-4 right-4 sm:top-6 sm:right-6 text-white/70 hover:text-white p-2 transition-colors z-20 bg-black/50 rounded-full cursor-pointer">
+    <button id="lightbox-close-btn" type="button" onclick="closeLightbox()" aria-label="{{ gui.close }}" class="absolute top-4 right-4 sm:top-6 sm:right-6 text-white/75 hover:text-white p-2 transition-colors z-20 bg-black/60 hover:bg-black/85 border border-white/15 cursor-pointer">
         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
         </svg>
     </button>
 
     <!-- Atgal mygtukas -->
-    <button type="button" onclick="changeSlide(-1)" aria-label="{{ gui.prev }}" class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 text-white/70 hover:text-white p-3 bg-black/50 hover:bg-black/80 rounded-full transition-colors z-20 cursor-pointer">
+    <button type="button" onclick="changeSlide(-1)" aria-label="{{ gui.prev }}" class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 text-white/75 hover:text-white p-3 bg-black/60 hover:bg-black/85 border border-white/15 transition-colors z-20 cursor-pointer">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
         </svg>
@@ -65,13 +65,13 @@
 
     <!-- Nuotrauka, aprašymas ir indeksas -->
     <div class="w-full h-full flex flex-col items-center justify-center relative px-12 sm:px-20 py-10 gap-3">
-        <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="max-h-[80vh] max-w-[90vw] object-contain rounded shadow-2xl">
+        <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="max-h-[80vh] max-w-[90vw] object-contain shadow-2xl">
         <p id="lightbox-caption" class="text-white/90 text-xs sm:text-sm text-center max-w-2xl leading-snug"></p>
         <p id="lightbox-counter" class="text-white/60 text-xs font-medium tabular-nums"></p>
     </div>
 
     <!-- Pirmyn mygtukas -->
-    <button type="button" onclick="changeSlide(1)" aria-label="{{ gui.next }}" class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 text-white/70 hover:text-white p-3 bg-black/50 hover:bg-black/80 rounded-full transition-colors z-20 cursor-pointer">
+    <button type="button" onclick="changeSlide(1)" aria-label="{{ gui.next }}" class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 text-white/75 hover:text-white p-3 bg-black/60 hover:bg-black/85 border border-white/15 transition-colors z-20 cursor-pointer">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
         </svg>

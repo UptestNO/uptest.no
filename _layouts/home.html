@@ -41,18 +41,18 @@
             <span class="text-white/40">/</span>
             <span class="text-white/75 total-num">05</span>
         </div>
-        <div class="w-16 h-0.5 bg-white/25 rounded-full overflow-hidden">
+        <div class="w-16 h-0.5 bg-white/25 overflow-hidden">
             <div class="slide-progress h-full bg-brand-300 w-0"></div>
         </div>
         <div class="flex items-center gap-0.5">
-            <button type="button" class="toggle-play-btn text-white/80 hover:text-white transition-colors p-1.5 cursor-pointer rounded-full hover:bg-white/10" aria-label="{{ site_data.common[page.lang].pause_slide }}" aria-pressed="false" data-pause-label="{{ site_data.common[page.lang].pause_slide }}" data-play-label="{{ site_data.common[page.lang].play_slide }}">
+            <button type="button" class="toggle-play-btn text-white/80 hover:text-white transition-colors p-1.5 cursor-pointer hover:bg-white/10" aria-label="{{ site_data.common[page.lang].pause_slide }}" aria-pressed="false" data-pause-label="{{ site_data.common[page.lang].pause_slide }}" data-play-label="{{ site_data.common[page.lang].play_slide }}">
                 <svg class="icon-pause w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6v12m4-12v12"/></svg>
                 <svg class="icon-play w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
             </button>
-            <button type="button" class="prev-slide-btn text-white/80 hover:text-white transition-colors p-1.5 cursor-pointer rounded-full hover:bg-white/10" aria-label="{{ site_data.common[page.lang].prev_slide }}">
+            <button type="button" class="prev-slide-btn text-white/80 hover:text-white transition-colors p-1.5 cursor-pointer hover:bg-white/10" aria-label="{{ site_data.common[page.lang].prev_slide }}">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
             </button>
-            <button type="button" class="next-slide-btn text-white/80 hover:text-white transition-colors p-1.5 cursor-pointer rounded-full hover:bg-white/10" aria-label="{{ site_data.common[page.lang].next_slide }}">
+            <button type="button" class="next-slide-btn text-white/80 hover:text-white transition-colors p-1.5 cursor-pointer hover:bg-white/10" aria-label="{{ site_data.common[page.lang].next_slide }}">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </button>
         </div>
@@ -69,7 +69,7 @@
                   
                   <div class="slide-text transition-opacity duration-500 {% if forloop.first %}opacity-100 relative{% else %}opacity-0 pointer-events-none absolute inset-0{% endif %} flex flex-col justify-center" data-index="{{ forloop.index0 }}"{% unless forloop.first %} aria-hidden="true" inert{% endunless %}>
                       <div>
-                          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-brand-900/90 text-brand-300 border border-brand-400/40 backdrop-blur-md mb-2 sm:mb-4 shadow-sm">
+                          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-brand-900/90 text-brand-300 border border-brand-400/40 backdrop-blur-md mb-2 sm:mb-4">
                               {{ slide.badge[page.lang] }}
                           </span>
                       </div>
@@ -89,7 +89,7 @@
                       </p>
           
                       <div>
-                          <a href="{{ site.baseurl }}/{{ slide.link[page.lang] }}" class="inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg text-xs sm:text-sm font-bold text-slate-950 bg-brand-400 hover:bg-brand-300 transition-all shadow-lg shadow-black/40 hover:-translate-y-0.5">
+                          <a href="{{ site.baseurl }}/{{ slide.link[page.lang] }}" class="inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-bold text-slate-950 bg-brand-400 hover:bg-brand-300 transition-all shadow-lg shadow-black/40 hover:-translate-y-0.5">
                               {{ slide.btn_text[page.lang] }}<span class="sr-only"> – {{ slide.title[page.lang] }}</span>
                               <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                           </a>
@@ -110,18 +110,18 @@
                         <span class="text-white/40">/</span>
                         <span class="text-white/75 total-num">05</span>
                     </div>
-                    <div class="w-12 h-0.5 bg-white/25 rounded-full overflow-hidden">
+                    <div class="w-12 h-0.5 bg-white/25 overflow-hidden">
                         <div class="slide-progress h-full bg-brand-300 w-0"></div>
                     </div>
                     <div class="flex items-center gap-0.5">
-                        <button type="button" class="toggle-play-btn text-white/80 hover:text-white transition-colors p-1 cursor-pointer rounded-full hover:bg-white/10" aria-label="{{ site_data.common[page.lang].pause_slide }}" aria-pressed="false" data-pause-label="{{ site_data.common[page.lang].pause_slide }}" data-play-label="{{ site_data.common[page.lang].play_slide }}">
+                        <button type="button" class="toggle-play-btn text-white/80 hover:text-white transition-colors p-1 cursor-pointer hover:bg-white/10" aria-label="{{ site_data.common[page.lang].pause_slide }}" aria-pressed="false" data-pause-label="{{ site_data.common[page.lang].pause_slide }}" data-play-label="{{ site_data.common[page.lang].play_slide }}">
                             <svg class="icon-pause w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6v12m4-12v12"/></svg>
                             <svg class="icon-play w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
                         </button>
-                        <button type="button" class="prev-slide-btn text-white/80 hover:text-white transition-colors p-1 cursor-pointer rounded-full hover:bg-white/10" aria-label="{{ site_data.common[page.lang].prev_slide }}">
+                        <button type="button" class="prev-slide-btn text-white/80 hover:text-white transition-colors p-1 cursor-pointer hover:bg-white/10" aria-label="{{ site_data.common[page.lang].prev_slide }}">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                         </button>
-                        <button type="button" class="next-slide-btn text-white/80 hover:text-white transition-colors p-1 cursor-pointer rounded-full hover:bg-white/10" aria-label="{{ site_data.common[page.lang].next_slide }}">
+                        <button type="button" class="next-slide-btn text-white/80 hover:text-white transition-colors p-1 cursor-pointer hover:bg-white/10" aria-label="{{ site_data.common[page.lang].next_slide }}">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                         </button>
                     </div>
@@ -131,7 +131,7 @@
             <!-- Kortelės -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-4 w-full">
                 {% for card in site_data.cards %}
-                <a href="{{ site.baseurl }}/{{ card.link[page.lang] }}" class="relative overflow-hidden p-3 sm:p-5 rounded-xl bg-gradient-to-br from-brand-800/60 via-brand-900/65 to-brand-950/75 hover:from-brand-700/70 hover:via-brand-800/75 hover:to-brand-900/80 border border-brand-700/50 hover:border-brand-500/70 backdrop-blur-lg transition-all duration-300 group shadow-xl shadow-black/30 hover:-translate-y-0.5 flex flex-col justify-between">
+                <a href="{{ site.baseurl }}/{{ card.link[page.lang] }}" class="relative overflow-hidden p-3 sm:p-5 bg-gradient-to-br from-brand-800/60 via-brand-900/65 to-brand-950/75 hover:from-brand-700/70 hover:via-brand-800/75 hover:to-brand-900/80 border border-brand-700/50 hover:border-brand-400/70 backdrop-blur-lg transition-all duration-300 group shadow-xl shadow-black/30 hover:-translate-y-0.5 flex flex-col justify-between">
                     <span class="absolute left-0 top-0 bottom-0 w-1 bg-brand-400/90 group-hover:bg-brand-300 transition-colors" aria-hidden="true"></span>
                     <div class="relative z-10 pr-16 sm:pr-28">
                         <h2 class="text-xs sm:text-lg font-bold text-white group-hover:text-brand-200 transition-colors">

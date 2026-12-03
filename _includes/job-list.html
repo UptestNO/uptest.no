@@ -21,7 +21,7 @@
             {% assign fallback_city = job.location_cities | join: ", " %}
         {% endif %}
         {% assign location_text = job.location_display | default: fallback_city | default: job.location_country %}
-        <a href="{{ job.url | relative_url }}" class="block bg-white rounded-xl p-6 border border-slate-200/90 hover:border-brand-500 hover:shadow-md transition-all duration-200 group shadow-sm">
+        <a href="{{ job.url | relative_url }}" class="block bg-white p-6 border border-slate-200 hover:border-brand-600 hover:bg-slate-50/40 transition-colors duration-200 group">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="space-y-2">
                     <h3 class="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-brand-600 transition-colors">
@@ -30,13 +30,13 @@
 
                     <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
                         {% if location_text %}
-                        <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">{{ location_text }}</span>
+                        <span class="px-2.5 py-1 bg-slate-100 text-slate-700 border border-slate-200/80">{{ location_text }}</span>
                         {% endif %}
                         {% if emp_type_label %}
-                        <span class="px-2.5 py-1 rounded-full bg-brand-50 text-brand-700">{{ emp_type_label }}</span>
+                        <span class="px-2.5 py-1 bg-brand-50 text-brand-700 border border-brand-200/70">{{ emp_type_label }}</span>
                         {% endif %}
                         {% if job.salary_display %}
-                        <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">{{ job.salary_display }}</span>
+                        <span class="px-2.5 py-1 bg-slate-100 text-slate-700 border border-slate-200/80">{{ job.salary_display }}</span>
                         {% endif %}
                     </div>
 
