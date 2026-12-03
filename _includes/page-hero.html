@@ -9,14 +9,14 @@
 <!-- Subpage Hero / Vidutiniškai tamsus petrolio-plieno gradientas baltam H1 (kairinė editorial ašis su breadcrumb) -->
 <section id="page-hero" class="bg-gradient-to-r from-brand-600 via-brand-700 to-slate-700 py-7 sm:py-9 lg:py-10 text-white">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
-        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-brand-100/80 mb-2.5">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-brand-50 mb-2.5">
             <a href="{{ site.baseurl }}/{{ hero_home_link }}" class="hover:text-white transition-colors">Uptest</a>
-            <span class="text-white/40" aria-hidden="true">/</span>
+            <span class="text-white/60" aria-hidden="true">/</span>
             {% if page.layout == 'job' %}
             <a href="{{ site.baseurl }}/{{ hero_data.nav.career.link[page.lang] }}" class="hover:text-white transition-colors">
                 {{ hero_data.nav.career.title[page.lang] }}
             </a>
-            <span class="text-white/40" aria-hidden="true">/</span>
+            <span class="text-white/60" aria-hidden="true">/</span>
             {% endif %}
         </nav>
 
