@@ -20,18 +20,20 @@
     <div class="absolute inset-0 z-0 pointer-events-none">
         {% for slide_item in site_data.slides %}
           {% assign slide = slide_item[1] %}
-          <div class="bg-slide absolute inset-0 {% if forloop.first %}opacity-100{% else %}opacity-0{% endif %} transition-opacity duration-700 ease-in-out">
-              {% if forloop.first %}
-              <img src="{{ slide.image }}" width="1672" height="941" fetchpriority="high" decoding="async" class="w-full h-full object-cover object-center brightness-[0.95] contrast-[1.05]" alt="{{ slide.title[page.lang] }}">
-              {% else %}
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="{{ slide.image }}" width="1672" height="941" decoding="async" class="w-full h-full object-cover object-center brightness-[0.95] contrast-[1.05]" alt="{{ slide.title[page.lang] }}">
-              {% endif %}
+          <div class="bg-slide{% if forloop.first %} is-active{% endif %}" data-drift="{{ forloop.index0 }}">
+              <div class="bg-slide-stage">
+                  {% if forloop.first %}
+                  <img src="{{ slide.image }}" width="1672" height="941" fetchpriority="high" decoding="async" class="bg-slide-img w-full h-full object-cover object-center brightness-[0.95] contrast-[1.05]" alt="{{ slide.title[page.lang] }}">
+                  {% else %}
+                  <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="{{ slide.image }}" width="1672" height="941" decoding="async" class="bg-slide-img w-full h-full object-cover object-center brightness-[0.95] contrast-[1.05]" alt="{{ slide.title[page.lang] }}">
+                  {% endif %}
+              </div>
           </div>
         {% endfor %}
 
         <!-- Kairės pusės tamsinimas skaitomumui -->
-        <div class="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-brand-950/55 via-45% to-transparent"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-brand-950/80 via-transparent to-brand-950/20"></div>
+        <div class="absolute inset-0 z-10 bg-gradient-to-r from-slate-950/85 via-brand-950/60 via-55% to-transparent"></div>
+        <div class="absolute inset-0 z-10 bg-gradient-to-t from-brand-950/80 via-transparent to-brand-950/20"></div>
     </div>
 
     <!-- Desktop slider controllers -->
@@ -67,7 +69,7 @@
                 {% for slide_item in site_data.slides %}
                   {% assign slide = slide_item[1] %}
                   
-                  <div class="slide-text transition-opacity duration-500 {% if forloop.first %}opacity-100 relative{% else %}opacity-0 pointer-events-none absolute inset-0{% endif %} flex flex-col justify-center" data-index="{{ forloop.index0 }}"{% unless forloop.first %} aria-hidden="true" inert{% endunless %}>
+                  <div class="slide-text {% if forloop.first %}is-active relative{% else %}absolute inset-0{% endif %} flex flex-col justify-center" data-index="{{ forloop.index0 }}"{% unless forloop.first %} aria-hidden="true" inert{% endunless %}>
                       <div>
                           <span class="inline-flex items-center gap-1 px-2.5 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-brand-900/90 text-brand-300 border border-brand-400/40 backdrop-blur-md mb-2 sm:mb-4">
                               {{ slide.badge[page.lang] }}

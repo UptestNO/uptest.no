@@ -17,8 +17,10 @@
 
     let currentSlide = 0;
     let slideTimer = null;
+    let leaveCleanupTimer = null;
     let isPaused = prefersReducedMotion;
-    const slideIntervalTime = 5000;
+    const slideIntervalTime = 6000;
+    const transitionDuration = 1150;
 
     totalNumEls.forEach(el => {
         el.textContent = String(bgSlides.length).padStart(2, '0');
@@ -39,20 +41,61 @@
         loadSlideImage((index - 1 + bgSlides.length) % bgSlides.length);
     }
 
-    function updateSlideClasses() {
+    function restartKenBurns(slide) {
+        const img = slide.querySelector('.bg-slide-img');
+        if (!img) return;
+        img.style.animation = 'none';
+        void img.offsetWidth;
+        img.style.animation = '';
+    }
+
+    function updateSlideClasses(prevIndex, direction) {
         loadSlideImage(currentSlide);
         preloadAdjacentSlides(currentSlide);
 
+        if (heroSlider) {
+            heroSlider.classList.add('has-transitioned');
+        }
+
+        clearTimeout(leaveCleanupTimer);
+
+        const enterClass = direction < 0 ? 'is-entering-prev' : 'is-entering-next';
+        const leaveClass = direction < 0 ? 'is-leaving-prev' : 'is-leaving-next';
+
         bgSlides.forEach((slide, index) => {
-            slide.classList.toggle('opacity-100', index === currentSlide);
-            slide.classList.toggle('opacity-0', index !== currentSlide);
+            slide.classList.remove('is-entering-next', 'is-entering-prev', 'is-leaving', 'is-leaving-next', 'is-leaving-prev');
+            if (index !== currentSlide && index !== prevIndex) {
+                slide.classList.remove('is-active');
+            }
         });
+
+        const outgoing = prevIndex !== currentSlide ? bgSlides[prevIndex] : null;
+        const incoming = bgSlides[currentSlide];
+
+        if (outgoing) {
+            outgoing.classList.remove('is-active');
+            outgoing.classList.add('is-leaving');
+        }
+
+        if (incoming) {
+            incoming.classList.remove('is-active');
+            incoming.classList.add(enterClass);
+            restartKenBurns(incoming);
+            void incoming.offsetWidth;
+            incoming.classList.remove(enterClass);
+            incoming.classList.add('is-active');
+        }
+
+        if (outgoing) {
+            outgoing.classList.add(leaveClass);
+            leaveCleanupTimer = setTimeout(() => {
+                outgoing.classList.remove('is-leaving', 'is-leaving-next', 'is-leaving-prev');
+            }, transitionDuration + 50);
+        }
 
         slideTexts.forEach((textBlock, index) => {
             const isActive = index === currentSlide;
-            textBlock.classList.toggle('opacity-100', isActive);
-            textBlock.classList.toggle('opacity-0', !isActive);
-            textBlock.classList.toggle('pointer-events-none', !isActive);
+            textBlock.classList.toggle('is-active', isActive);
             textBlock.setAttribute('aria-hidden', isActive ? 'false' : 'true');
             if (isActive) {
                 textBlock.removeAttribute('inert');
@@ -68,6 +111,9 @@
     }
 
     function syncPlayPauseUI() {
+        if (heroSlider) {
+            heroSlider.classList.toggle('is-paused', isPaused);
+        }
         togglePlayBtns.forEach(btn => {
             const pauseIcon = btn.querySelector('.icon-pause');
             const playIcon = btn.querySelector('.icon-play');
@@ -111,13 +157,14 @@
         });
     }
 
-    function goToSlide(index) {
+    function goToSlide(index, direction) {
+        const prevIndex = currentSlide;
         currentSlide = (index + bgSlides.length) % bgSlides.length;
-        updateSlideClasses();
+        updateSlideClasses(prevIndex, direction);
     }
 
     function nextSlide() {
-        goToSlide(currentSlide + 1);
+        goToSlide(currentSlide + 1, 1);
         startProgress();
     }
 
@@ -131,12 +178,12 @@
     }
 
     function manualNext() {
-        goToSlide(currentSlide + 1);
+        goToSlide(currentSlide + 1, 1);
         resetTimer();
     }
 
     function manualPrev() {
-        goToSlide(currentSlide - 1);
+        goToSlide(currentSlide - 1, -1);
         resetTimer();
     }
 

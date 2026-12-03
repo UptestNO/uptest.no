@@ -92,3 +92,144 @@
     @apply border-slate-200/70 my-8;
   }
 }
+
+/* Home Hero: santūrus kinematografinis slaidų perėjimas ir kameros judėjimas */
+@keyframes hero-kb-0 {
+  from { transform: scale(1.01) translate3d(0%, 0%, 0); }
+  to   { transform: scale(1.08) translate3d(-1.2%, -0.6%, 0); }
+}
+@keyframes hero-kb-1 {
+  from { transform: scale(1.08) translate3d(-1.2%, 0.4%, 0); }
+  to   { transform: scale(1.01) translate3d(0.9%, -0.4%, 0); }
+}
+@keyframes hero-kb-2 {
+  from { transform: scale(1.01) translate3d(0.8%, 0.8%, 0); }
+  to   { transform: scale(1.08) translate3d(-0.6%, -0.8%, 0); }
+}
+@keyframes hero-kb-3 {
+  from { transform: scale(1.08) translate3d(1.2%, -0.4%, 0); }
+  to   { transform: scale(1.01) translate3d(-0.8%, 0.4%, 0); }
+}
+@keyframes hero-kb-4 {
+  from { transform: scale(1.01) translate3d(0%, 0.6%, 0); }
+  to   { transform: scale(1.08) translate3d(0.8%, -0.6%, 0); }
+}
+
+.bg-slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  z-index: 0;
+  will-change: opacity;
+  transition: opacity 1050ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bg-slide.is-leaving {
+  opacity: 1;
+  z-index: 1;
+}
+
+.bg-slide.is-active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.bg-slide-stage {
+  position: absolute;
+  inset: -4%;
+  will-change: transform;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform 1150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bg-slide.is-entering-next .bg-slide-stage {
+  transition: none;
+  transform: translate3d(3.5%, 0, 0) scale(1.035);
+}
+
+.bg-slide.is-entering-prev .bg-slide-stage {
+  transition: none;
+  transform: translate3d(-3.5%, 0, 0) scale(1.035);
+}
+
+.bg-slide.is-leaving-next .bg-slide-stage {
+  transform: translate3d(-2.2%, 0, 0) scale(0.985);
+}
+
+.bg-slide.is-leaving-prev .bg-slide-stage {
+  transform: translate3d(2.2%, 0, 0) scale(0.985);
+}
+
+.bg-slide-img {
+  will-change: transform;
+  transform: scale(1.01) translate3d(0, 0, 0);
+}
+
+.bg-slide.is-active .bg-slide-img,
+.bg-slide.is-leaving .bg-slide-img {
+  animation-duration: 7500ms;
+  animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+  animation-fill-mode: forwards;
+}
+
+.bg-slide[data-drift="0"].is-active .bg-slide-img,
+.bg-slide[data-drift="0"].is-leaving .bg-slide-img { animation-name: hero-kb-0; }
+.bg-slide[data-drift="1"].is-active .bg-slide-img,
+.bg-slide[data-drift="1"].is-leaving .bg-slide-img { animation-name: hero-kb-1; }
+.bg-slide[data-drift="2"].is-active .bg-slide-img,
+.bg-slide[data-drift="2"].is-leaving .bg-slide-img { animation-name: hero-kb-2; }
+.bg-slide[data-drift="3"].is-active .bg-slide-img,
+.bg-slide[data-drift="3"].is-leaving .bg-slide-img { animation-name: hero-kb-3; }
+.bg-slide[data-drift="4"].is-active .bg-slide-img,
+.bg-slide[data-drift="4"].is-leaving .bg-slide-img { animation-name: hero-kb-4; }
+
+#hero-slider.is-paused .bg-slide-img {
+  animation-play-state: paused;
+}
+
+/* Kaskadinis teksto pasirodymas keičiantis skaidrėms */
+.slide-text {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 350ms ease-out;
+}
+
+.slide-text.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 450ms ease-out;
+}
+
+#hero-slider.has-transitioned .slide-text > * {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 320ms ease-out, transform 320ms ease-out;
+}
+
+#hero-slider.has-transitioned .slide-text.is-active > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 780ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#hero-slider.has-transitioned .slide-text.is-active > :nth-child(1) { transition-delay: 110ms; }
+#hero-slider.has-transitioned .slide-text.is-active > :nth-child(2) { transition-delay: 190ms; }
+#hero-slider.has-transitioned .slide-text.is-active > :nth-child(3) { transition-delay: 280ms; }
+#hero-slider.has-transitioned .slide-text.is-active > :nth-child(4) { transition-delay: 370ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-slide,
+  .bg-slide-stage,
+  .slide-text,
+  #hero-slider.has-transitioned .slide-text > * {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    transform: none !important;
+  }
+  .bg-slide-img {
+    animation: none !important;
+    transform: none !important;
+  }
+}
