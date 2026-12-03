@@ -13,7 +13,7 @@
 {% include header.html %}
 
 <!-- 2. HERO SEKCIJA -->
-<section id="hero-slider" class="relative w-full bg-brand-950 flex-grow flex flex-col justify-between py-3 sm:py-6 lg:py-8 overflow-hidden min-h-0">
+<main id="hero-slider" class="relative w-full bg-brand-950 flex-grow flex flex-col justify-between py-3 sm:py-6 lg:py-8 overflow-hidden min-h-0">
 
     <!-- Fono paveiksliukai -->
     <div class="absolute inset-0 z-0 pointer-events-none">
@@ -85,8 +85,8 @@
           
                       <div>
                           <a href="{{ slide.link[page.lang] }}" class="inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg text-xs sm:text-sm font-bold text-slate-950 bg-brand-400 hover:bg-brand-300 transition-all shadow-lg shadow-black/40 hover:-translate-y-0.5">
-                              {{ slide.btn_text[page.lang] }}
-                              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                              {{ slide.btn_text[page.lang] }}<span class="sr-only"> – {{ slide.title[page.lang] }}</span>
+                              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                           </a>
                       </div>
                   </div>
@@ -146,7 +146,7 @@
         </div>
 
     </div>
-</section>
+</main>
 
 <!-- 3. FOOTERIS -->
 {% include footer.html %}
