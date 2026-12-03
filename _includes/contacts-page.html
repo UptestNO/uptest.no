@@ -12,10 +12,8 @@
 
     <!-- Paslaugos ir projektai / Vadovo kortelė -->
     <div class="info-card flex flex-col justify-between gap-4">
-        <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-lg bg-brand-50 text-brand-700 font-bold text-sm tracking-wide flex items-center justify-center flex-shrink-0 border border-brand-200/70" aria-hidden="true">
-                {{ comp.director_initials }}
-            </div>
+        <div class="flex items-center gap-4">
+            <img src="{{ site.baseurl }}{{ comp.director_photo }}" alt="{{ comp.director }}" width="256" height="256" decoding="async" class="w-14 h-14 rounded-lg object-cover object-top brightness-[1.06] contrast-[1.06] border border-slate-300/80 flex-shrink-0">
             <div class="min-w-0 space-y-0.5">
                 <p class="text-xs font-bold uppercase tracking-wider text-brand-700">{{ cp.services_contact_title }}</p>
                 <h2 class="text-lg font-bold text-slate-900 tracking-tight truncate">{{ comp.director }}</h2>
@@ -39,16 +37,16 @@
         </div>
     </div>
 
-    <!-- Bendros užklausos ir Karjera -->
+    <!-- Bendri klausimai ir Karjera -->
     <div class="info-card flex flex-col justify-between gap-4">
-        <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center flex-shrink-0 border border-brand-200/70" aria-hidden="true">
+        <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center flex-shrink-0 border border-slate-300/80" aria-hidden="true">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                 </svg>
             </div>
             <div class="min-w-0 space-y-0.5">
-                <p class="text-xs font-bold uppercase tracking-wider text-brand-700">{{ c.email_label }}</p>
+                <p class="text-xs font-bold uppercase tracking-wider text-brand-700">{{ cp.email_title }}</p>
                 <h2 class="text-lg font-bold text-slate-900 tracking-tight truncate">
                     <a href="mailto:{{ c.email }}" class="hover:text-brand-700 transition-colors">{{ c.email }}</a>
                 </h2>
