@@ -177,6 +177,25 @@
                     </div>
                 </div>
                 {% endif %}
+
+                {% if page.active != false %}
+                <a href="mailto:{{ apply_email }}?subject={{ page.title | uri_escape }}" class="group bg-slate-50 hover:bg-brand-50/30 p-5 border border-slate-200 hover:border-brand-600 flex items-center justify-between gap-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-1{% if page.salary_display %} sm:col-span-2{% endif %}">
+                    <div class="flex items-start gap-4 min-w-0">
+                        <div class="w-10 h-10 bg-brand-50 text-brand-700 border border-brand-200/70 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <div class="space-y-0.5 min-w-0">
+                            <div class="text-xs font-bold uppercase tracking-wider text-brand-700">{{ j.apply_label }}</div>
+                            <div class="text-sm sm:text-base font-semibold text-slate-900 group-hover:text-brand-700 transition-colors truncate">{{ apply_email }}</div>
+                        </div>
+                    </div>
+                    <svg class="w-4 h-4 text-brand-600 group-hover:text-brand-700 group-hover:translate-x-0.5 flex-shrink-0 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                {% endif %}
             </div>
 
             <hr class="border-slate-200/70">
@@ -189,83 +208,17 @@
             <!-- Kandidatavimo CTA -->
             {% if page.active != false %}
             {% assign apply_desc = page.apply_note | default: j.apply_desc %}
-            <div id="job-apply-cta">
-                {% include cta-box.html
-                    title=j.apply_title
-                    description=apply_desc
-                    btn_text=j.apply_btn
-                    email=apply_email
-                    subject=page.title
-                %}
-            </div>
+            {% include cta-box.html
+                title=j.apply_title
+                description=apply_desc
+                btn_text=j.apply_btn
+                email=apply_email
+                subject=page.title
+            %}
             {% endif %}
 
         </div>
     </main>
-
-    {% if page.active != false %}
-    <!-- Sticky kandidatavimo mygtukas apačioje (matomas tik kol nematomas apatinis CTA mygtukas) -->
-    <div id="sticky-job-apply" aria-hidden="true" style="bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));" class="fixed inset-x-0 z-20 flex justify-center px-4 pointer-events-none transition-all duration-300 ease-out translate-y-2 scale-95 opacity-0">
-        <a id="sticky-job-apply-btn" href="mailto:{{ apply_email }}?subject={{ page.title | uri_escape }}" tabindex="-1" class="pointer-events-none inline-flex items-center justify-center gap-2 px-6 py-3 font-semibold text-sm text-white bg-brand-600 hover:bg-brand-700 shadow-lg shadow-brand-950/20 hover:shadow-xl hover:-translate-y-0.5 transition-all">
-            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-            </svg>
-            <span class="whitespace-nowrap">{{ j.apply_btn }}</span>
-        </a>
-    </div>
-
-    <script>
-        (function () {
-            const ctaWrap = document.getElementById('job-apply-cta');
-            const stickyWrap = document.getElementById('sticky-job-apply');
-            const stickyBtn = document.getElementById('sticky-job-apply-btn');
-            if (!ctaWrap || !stickyWrap || !stickyBtn || !('IntersectionObserver' in window)) return;
-
-            const targetBtn = ctaWrap.querySelector('[data-cta-apply-btn]') || ctaWrap;
-
-            let ctaVisibleOrPassed = false;
-            let hasScrolled = window.scrollY > 80;
-
-            const syncVisibility = () => {
-                const visible = hasScrolled && !ctaVisibleOrPassed;
-                stickyWrap.classList.toggle('translate-y-2', !visible);
-                stickyWrap.classList.toggle('scale-95', !visible);
-                stickyWrap.classList.toggle('opacity-0', !visible);
-                stickyWrap.classList.toggle('translate-y-0', visible);
-                stickyWrap.classList.toggle('scale-100', visible);
-                stickyWrap.classList.toggle('opacity-100', visible);
-                stickyWrap.setAttribute('aria-hidden', visible ? 'false' : 'true');
-                stickyBtn.classList.toggle('pointer-events-auto', visible);
-                stickyBtn.classList.toggle('pointer-events-none', !visible);
-                if (visible) {
-                    stickyBtn.removeAttribute('tabindex');
-                } else {
-                    stickyBtn.setAttribute('tabindex', '-1');
-                }
-            };
-
-            const onScroll = () => {
-                const nextScrolled = window.scrollY > 80;
-                if (nextScrolled !== hasScrolled) {
-                    hasScrolled = nextScrolled;
-                    syncVisibility();
-                }
-            };
-
-            const observer = new IntersectionObserver((entries) => {
-                const entry = entries[0];
-                ctaVisibleOrPassed = entry.isIntersecting || entry.boundingClientRect.top <= 0;
-                syncVisibility();
-            }, {
-                threshold: 0.25,
-                rootMargin: '0px 0px -20px 0px'
-            });
-
-            window.addEventListener('scroll', onScroll, { passive: true });
-            observer.observe(targetBtn);
-        })();
-    </script>
-    {% endif %}
 
     {% include footer.html %}
 
