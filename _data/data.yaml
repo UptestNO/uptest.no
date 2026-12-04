@@ -397,7 +397,7 @@ company:
 
 contacts_page:
   en:
-    intro_desc: "Contact our team for professional NDT inspection services, equipment rentals, project consultations, or career applications across Lithuania and Norway."
+    intro_desc: "Contact our team for professional NDT inspection and rope access services, equipment rentals, project consultations, or career applications across Lithuania and Norway."
     services_contact_title: "Services & Projects"
     email_title: "General Inquiries"
     email_subtitle: "Office & administration"
@@ -418,9 +418,9 @@ contacts_page:
       vat_no_no: "Norwegian VAT No."
       legal_name: "Legal Name"
       company_id_lt: "Lithuanian Company ID"
-    details_note: "Official registered entity operating under Lithuanian and Norwegian jurisdictions for professional NDT and inspection services."
+    details_note: "Official registered entity operating under Lithuanian and Norwegian jurisdictions for professional NDT, inspection, and rope access services."
   lt:
-    intro_desc: "Susisiekite su mūsų komanda dėl profesionalių NDT patikros paslaugų, įrangos nuomos, projektų konsultacijų ar karjeros galimybių Lietuvoje ir Norvegijoje."
+    intro_desc: "Susisiekite su mūsų komanda dėl profesionalių NDT patikros ir darbų aukštyje paslaugų, įrangos nuomos, projektų konsultacijų ar karjeros galimybių Lietuvoje ir Norvegijoje."
     services_contact_title: "Paslaugos ir projektai"
     email_title: "Bendri klausimai"
     email_subtitle: "Biuras ir administracija"
@@ -441,9 +441,9 @@ contacts_page:
       company_id_lt: "Įmonės kodas"
       org_no_no: "„Uptest NUF“ (Norvegija) Org. Nr."
       vat_no_no: "Norvegijos PVM kodas"
-    details_note: "Oficialus registruotas subjektas, teikiantis profesionalias NDT ir patikros paslaugas pagal Lietuvos ir Norvegijos jurisdikcijas."
+    details_note: "Oficialus registruotas subjektas, teikiantis profesionalias NDT, patikros ir darbų aukštyje paslaugas pagal Lietuvos ir Norvegijos jurisdikcijas."
   "no":
-    intro_desc: "Kontakt teamet vårt for profesjonelle NDT-inspeksjonstjenester, utleie av utstyr, prosjektkonsultasjoner eller karrieremuligheter i Litauen og Norge."
+    intro_desc: "Kontakt teamet vårt for profesjonelle NDT-inspeksjoner, tilkomstteknikk, utleie av utstyr, prosjektkonsultasjoner eller karrieremuligheter i Litauen og Norge."
     services_contact_title: "Tjenester og prosjekter"
     email_title: "Generelle henvendelser"
     email_subtitle: "Kontor og administrasjon"
@@ -464,7 +464,7 @@ contacts_page:
       vat_no_no: "Norsk MVA-nummer"
       legal_name: "Juridisk navn"
       company_id_lt: "Litauisk organisasjonsnummer"
-    details_note: "Offisielt registrert foretak som opererer under litauisk og norsk jurisdiksjon for profesjonelle NDT- og inspeksjonstjenester."
+    details_note: "Offisielt registrert foretak som opererer under litauisk og norsk jurisdiksjon for profesjonelle NDT-, inspeksjons- og tilkomstteknikktjenester."
 
 gallery_ui:
   en:
